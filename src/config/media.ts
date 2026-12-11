@@ -11,8 +11,8 @@
  *    Prancha Técnica arquitetônica do projeto — sem imagens quebradas.
  *
  * Dica de caminhos no Vite:
- * - Arquivos em `public/fotos/exemplo.jpg` devem ser referenciados como `'/fotos/exemplo.jpg'`.
- * - Arquivos em `src/assets/images/exemplo.jpg` devem ser referenciados como `'/src/assets/images/exemplo.jpg'`.
+ * - Arquivos em `public/fotos/exemplo.jpg` devem ser referenciados como `'/fotos/exemplo.webp'`.
+ * - Arquivos em `src/assets/images/exemplo.jpg` devem ser referenciados como `'/src/assets/images/exemplo.webp'`.
  */
 
 export interface ProjectMediaConfig {
@@ -22,16 +22,16 @@ export interface ProjectMediaConfig {
 
 export const STUDIO_MEDIA = {
   /** Foto principal de abertura da página Home (recomendado: proporção 16:9 horizontal) */
-  hero: '/src/assets/images/hero_stefanelli_residence_1796956403768.jpg',
+  hero: '/src/assets/images/hero_stefanelli_residence_1796956403768.webp',
 
   /** Foto do escritório / mesa de materiais usada na Home e em Quem Somos (recomendado: 3:4 vertical) */
-  atelier: '/src/assets/images/studio_atelier_materials_1796956406365.jpg',
+  atelier: '/src/assets/images/studio_atelier_materials_1796956406365.webp',
 
   /** Fotos dos 3 cards de atuação na página Home */
   disciplines: {
-    Residencial: '/src/assets/images/project_alphaville_residence_1796956404354.jpg',
-    Comercial: '/src/assets/images/project_clinica_klie_1796956404786.jpg',
-    Corporativo: '/src/assets/images/project_escritorio_corporativo_1796956405088.jpg',
+    Residencial: '/src/assets/images/project_alphaville_residence_1796956404354.webp',
+    Comercial: '/src/assets/images/project_clinica_klie_1796956404786.webp',
+    Corporativo: '/src/assets/images/project_escritorio_corporativo_1796956405088.webp',
   },
 
   /**
@@ -41,27 +41,27 @@ export const STUDIO_MEDIA = {
    */
   projects: {
     alphaville1: {
-      cover: '/src/assets/images/project_alphaville_residence_1796956404354.jpg',
+      cover: '/src/assets/images/project_alphaville_residence_1796956404354.webp',
       gallery: [
-        '/src/assets/images/project_alphaville_residence_1796956404354.jpg',
+        '/src/assets/images/project_alphaville_residence_1796956404354.webp',
       ],
     },
     clinicaKlie: {
-      cover: '/src/assets/images/project_clinica_klie_1796956404786.jpg',
+      cover: '/src/assets/images/project_clinica_klie_1796956404786.webp',
       gallery: [
-        '/src/assets/images/project_clinica_klie_1796956404786.jpg',
+        '/src/assets/images/project_clinica_klie_1796956404786.webp',
       ],
     },
     rolinoLeitao: {
-      cover: '/src/assets/images/project_escritorio_corporativo_1796956405088.jpg',
+      cover: '/src/assets/images/project_escritorio_corporativo_1796956405088.webp',
       gallery: [
-        '/src/assets/images/project_escritorio_corporativo_1796956405088.jpg',
+        '/src/assets/images/project_escritorio_corporativo_1796956405088.webp',
       ],
     },
     chacaraOndina: {
-      cover: '/src/assets/images/project_chacara_ondina_1796956406915.jpg',
+      cover: '/src/assets/images/project_chacara_ondina_1796956406915.webp',
       gallery: [
-        '/src/assets/images/project_chacara_ondina_1796956406915.jpg',
+        '/src/assets/images/project_chacara_ondina_1796956406915.webp',
       ],
     },
     saintPatrick: {

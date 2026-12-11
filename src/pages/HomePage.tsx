@@ -1,11 +1,11 @@
 import React, { useRef, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Compass, Layers } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { STUDIO_MEDIA } from '../config/media';
 import { ATELIER_IMAGE, HERO_IMAGE, PROCESS_STAGES, PROJECTS, STUDIO_INFO } from '../data/studioData';
 import { PageRoute, ProjectCategory, ProjectItem } from '../types/portfolio';
-import { GlassPanel } from '../components/ui/GlassPanel';
 import { ProjectCard } from '../components/ui/ProjectCard';
+import { CountUp, EASE_ARCH, FadeUp, LineReveal, MaskReveal } from '../components/ui/Motion';
 
 interface HomePageProps {
   onNavigate: (page: PageRoute, category?: ProjectCategory) => void;
@@ -14,14 +14,12 @@ interface HomePageProps {
 
 const DISCIPLINES: {
   category: ProjectCategory;
-  index: string;
   title: string;
   description: string;
   image: string;
 }[] = [
   {
     category: 'Residencial',
-    index: '01',
     title: 'Residencial',
     description:
       'Casas contemporâneas, reformas autorais e interiores desenhados para a intimidade de cada família.',
@@ -29,7 +27,6 @@ const DISCIPLINES: {
   },
   {
     category: 'Comercial',
-    index: '02',
     title: 'Comercial',
     description:
       'Clínicas, lojas e espaços sensoriais que traduzem posicionamento de marca em experiência espacial.',
@@ -37,7 +34,6 @@ const DISCIPLINES: {
   },
   {
     category: 'Corporativo',
-    index: '03',
     title: 'Corporativo',
     description:
       'Escritórios executivos e ambientes de trabalho que equilibram acústica, ergonomia e autoridade.',
@@ -48,221 +44,262 @@ const DISCIPLINES: {
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject }) => {
   const heroRef = useRef<HTMLElement>(null);
   const [activeStageIndex, setActiveStageIndex] = useState(0);
+  const reduce = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const heroImageY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const heroImageY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
+  const heroContentY = useTransform(scrollYProgress, [0, 1], ['0%', '-18%']);
+  const heroContentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   const featuredProjects = PROJECTS.filter((project) => project.featured);
+  const spotlight = PROJECTS[0];
   const activeStage = PROCESS_STAGES[activeStageIndex] ?? PROCESS_STAGES[0];
+  const totalStages = String(PROCESS_STAGES.length).padStart(2, '0');
+
+  const handleStageKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = PROCESS_STAGES.length - 1;
+    let next: number | null = null;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = index === last ? 0 : index + 1;
+    if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = index === 0 ? last : index - 1;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = last;
+    if (next === null) return;
+    event.preventDefault();
+    setActiveStageIndex(next);
+    document.getElementById(`etapa-tab-${next}`)?.focus();
+  };
 
   return (
     <div className="flex flex-col">
-      {/* 1. HERO SECTION — Wine-obsidian scrim with luminous champagne gold glassmorphic centerpiece */}
+      {/* 1. HERO — the photograph is uncovered from a drawing frame, the line rises through it. */}
       <section
         ref={heroRef}
-        className="relative min-h-[92vh] w-full overflow-hidden bg-[#160C10] flex items-end pb-14 pt-32 sm:pb-20 lg:pb-24"
+        className="relative min-h-[100svh] w-full overflow-hidden bg-[#160C10] flex items-end pb-10 pt-32 sm:pb-14"
       >
         <motion.div
-          style={{ y: heroImageY }}
-          className="absolute inset-0 will-change-transform"
+          className="absolute inset-0"
+          initial={reduce ? false : { clipPath: 'inset(14% 12% 14% 12%)' }}
+          animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+          transition={{ duration: 1.6, ease: EASE_ARCH }}
           aria-hidden="true"
         >
-          <img
-            src={HERO_IMAGE}
-            alt="Estar contemporâneo assinado por Stefanelli com travertino, madeira ripada e iluminação dourada"
-            referrerPolicy="no-referrer"
-            className="h-[112%] w-full object-cover object-center"
-          />
+          <motion.div style={{ y: heroImageY }} className="absolute inset-0 will-change-transform">
+            <motion.img
+              src={HERO_IMAGE}
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              initial={reduce ? false : { scale: 1.18 }}
+              animate={{ scale: 1.02 }}
+              transition={{ duration: 2.2, ease: EASE_ARCH }}
+              className="h-[114%] w-full object-cover object-center"
+            />
+          </motion.div>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160C10] via-[#160C10]/45 to-[#160C10]/30" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#2D0D17]/70 via-[#160C10]/10 to-transparent" />
         </motion.div>
 
-        {/* Measured wine-obsidian contrast scrims */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160C10]/92 via-[#160C10]/45 to-[#160C10]/50" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#2D0D17]/75 via-[#160C10]/25 to-transparent" />
+        <motion.div
+          style={{ y: heroContentY, opacity: heroContentOpacity }}
+          className="relative z-10 mx-auto w-full max-w-[1280px] px-6 sm:px-8 lg:px-10"
+        >
+          <LineReveal
+            className="font-editorial display-xl font-medium text-[#F8F5F1]"
+            delay={0.45}
+            stagger={0.11}
+            lines={[
+              <>
+                Traduza sua <em className="font-normal italic text-[#EBD099]">essência</em>
+              </>,
+              'em cada espaço.',
+            ]}
+          />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-8"
-            >
-              <GlassPanel variant="dark" className="p-7 sm:p-10 lg:p-12">
-                <p className="text-xs sm:text-sm font-medium text-[#DFBE7D]">
-                  Arquitetura &amp; Design de Interiores · Sorocaba, SP
-                </p>
+          <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <FadeUp delay={0.85} className="lg:col-span-6">
+              <p className="max-w-[48ch] text-[15px] sm:text-base leading-relaxed text-[#E6DCE0]">
+                {STUDIO_INFO.subtitle}
+              </p>
 
-                <h1 className="mt-4 font-editorial text-4xl sm:text-5xl lg:text-[62px] font-medium leading-[1.06] tracking-tight text-[#F8F5F1]">
-                  Traduza sua essência em cada espaço.
-                </h1>
-
-                <p className="mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-[#E6DCE0]">
-                  {STUDIO_INFO.subtitle}
-                </p>
-
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('projetos')}
-                    className="focus-ring-dark inline-flex items-center gap-2.5 rounded-xl bg-[#DFBE7D] px-6 py-3.5 text-sm font-semibold text-[#160C10] hover:bg-[#EBD099] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    Explorar Projetos
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('quem-somos')}
-                    className="focus-ring-dark inline-flex items-center gap-2 rounded-xl border border-[#DFBE7D]/35 bg-[#6B1D2F]/55 px-5 py-3.5 text-sm font-medium text-[#F8F5F1] hover:border-[#DFBE7D] hover:bg-[#6B1D2F]/85 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    Conhecer o Escritório
-                  </button>
-                </div>
-              </GlassPanel>
-            </motion.div>
-
-            {/* Right architectural index card */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden lg:block lg:col-span-4"
-            >
-              <GlassPanel variant="dark" className="p-6">
-                <div className="flex items-center justify-between text-xs text-[#DFBE7D]">
-                  <span>Em destaque</span>
-                  <span className="font-numeric">01 / 09</span>
-                </div>
-                <h2 className="mt-3 font-editorial text-2xl font-medium text-[#F8F5F1]">
-                  Alphaville 1 Sorocaba
-                </h2>
-                <p className="mt-2 text-xs leading-relaxed text-[#D8CBD0]">
-                  Concreto aparente, travertino levigado e pé-direito duplo integrados ao jardim.
-                </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => onSelectProject(PROJECTS[0])}
-                  className="focus-ring-dark mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#DFBE7D] hover:text-[#F8F5F1] transition-colors cursor-pointer"
+                  onClick={() => onNavigate('projetos')}
+                  className="focus-ring-dark ui-press inline-flex items-center gap-2.5 rounded-lg bg-[#DFBE7D] px-6 py-3.5 text-sm font-semibold text-[#160C10] hover:bg-[#EBD099] whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  Ver ficha do projeto
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  Explorar Projetos
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
-              </GlassPanel>
-            </motion.div>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('quem-somos')}
+                  className="focus-ring-dark ui-press inline-flex items-center gap-2 rounded-lg border border-[#F8F5F1]/30 px-5 py-3.5 text-sm font-medium text-[#F8F5F1] hover:border-[#DFBE7D] hover:text-[#EBD099] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Conhecer o Escritório
+                </button>
+              </div>
+            </FadeUp>
+
+            {spotlight && (
+              <FadeUp delay={1.05} className="hidden lg:block lg:col-span-4 lg:col-start-9">
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(spotlight)}
+                  className="focus-ring-dark group block w-full border-t border-[#DFBE7D]/35 pt-5 text-left cursor-pointer"
+                >
+                  <span className="flex items-center justify-between text-xs text-[#DFBE7D]">
+                    <span>Em destaque</span>
+                    <span className="font-numeric">
+                      {spotlight.code} / {String(PROJECTS.length).padStart(2, '0')}
+                    </span>
+                  </span>
+                  <span className="mt-2 block font-editorial text-[28px] font-medium leading-tight text-[#F8F5F1]">
+                    {spotlight.title}
+                  </span>
+                  <span className="mt-1.5 block text-xs leading-relaxed text-[#D8CBD0]">
+                    Concreto aparente, travertino levigado e pé-direito duplo integrados ao jardim.
+                  </span>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#DFBE7D]">
+                    <span className="link-rule pb-0.5">Ver ficha do projeto</span>
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </button>
+              </FadeUp>
+            )}
           </div>
-        </div>
+
+          <FadeUp
+            delay={1.25}
+            className="mt-12 flex items-center justify-between border-t border-[#F8F5F1]/12 pt-5 text-[11px] tracking-[0.08em] text-[#D8CBD0]"
+          >
+            <span>Arquitetura &amp; Design de Interiores · Sorocaba, SP</span>
+            <span className="hidden sm:flex items-center gap-3" aria-hidden="true">
+              Role para explorar
+              <span className="relative block h-8 w-px overflow-hidden bg-[#F8F5F1]/15">
+                <span className="scroll-cue-line absolute inset-0 bg-[#DFBE7D]" />
+              </span>
+            </span>
+          </FadeUp>
+        </motion.div>
       </section>
 
-      {/* 2. METRICS STRIP — Full-width architectural numbers below hero */}
-      <section className="border-b border-[#6B1D2F]/14 bg-[#EFE9E1]">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-6 px-6 py-10 sm:px-8 lg:grid-cols-4 lg:px-10">
-          {STUDIO_INFO.metrics.map((metric) => (
-            <div key={metric.label} className="flex flex-col">
-              <span className="font-numeric text-3xl sm:text-4xl font-semibold tracking-tight text-[#6B1D2F]">
-                {metric.value}
-              </span>
-              <span className="mt-1.5 text-xs sm:text-sm leading-snug text-[#473239]">
+      {/* 2. STUDIO FIGURES — set as an editorial ledger, not dashboard tiles. */}
+      <section className="border-b border-[#6B1D2F]/12 bg-[#EFE9E1]">
+        <dl className="mx-auto grid max-w-[1280px] grid-cols-2 px-6 sm:px-8 lg:grid-cols-4 lg:px-10">
+          {STUDIO_INFO.metrics.map((metric, index) => (
+            <div
+              key={metric.label}
+              className={`flex flex-col-reverse gap-2 py-9 sm:py-11 ${
+                index % 2 === 1 ? 'pl-6 border-l border-[#6B1D2F]/12' : 'pr-6'
+              } ${index > 1 ? 'border-t border-[#6B1D2F]/12 lg:border-t-0' : ''} ${
+                index >= 1 ? 'lg:pl-8 lg:border-l lg:border-[#6B1D2F]/12' : 'lg:pr-8'
+              }`}
+            >
+              <dt className="max-w-[22ch] text-xs sm:text-[13px] leading-snug text-[#473239]">
                 {metric.label}
-              </span>
+              </dt>
+              <dd className="font-editorial text-5xl sm:text-6xl font-medium leading-none tracking-[-0.02em] text-[#6B1D2F]">
+                <CountUp value={metric.value} />
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
 
-      {/* 3. TRIAD OF DISCIPLINES — Residencial / Comercial / Corporativo */}
-      <section className="py-20 sm:py-24 bg-[#F8F5F1] architectural-grid-bg">
+      {/* 3. DISCIPLINES */}
+      <section className="py-24 sm:py-32 bg-[#F8F5F1]">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-xl">
-              <p className="text-xs font-semibold tracking-wide text-[#6B1D2F]">
-                Frentes de Atuação
-              </p>
-              <h2 className="mt-2 font-editorial text-3xl sm:text-5xl font-medium leading-tight text-[#1D1216]">
-                Arquitetura que conecta forma, técnica e bem-estar.
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#473239]">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end">
+            <h2 className="md:col-span-7 font-editorial display-lg font-medium text-[#1D1216]">
+              Arquitetura que conecta forma, técnica e bem-estar.
+            </h2>
+            <p className="md:col-span-4 md:col-start-9 max-w-[42ch] text-sm leading-relaxed text-[#473239]">
               Cada tipologia exige uma leitura distinta de fluxo, acústica, iluminação e
               materialidade. Selecione uma vertente para filtrar os projetos.
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
             {DISCIPLINES.map((item, idx) => (
-              <motion.button
+              <button
                 key={item.category}
                 type="button"
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => onNavigate('projetos', item.category)}
-                className="focus-ring group relative h-[420px] overflow-hidden rounded-2xl text-left cursor-pointer border border-[#6B1D2F]/18"
+                className="focus-ring group relative text-left cursor-pointer"
               >
-                <img
-                  src={item.image}
-                  alt={`Projetos ${item.title} Stefanelli`}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover arch-image-zoom"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160C10]/92 via-[#160C10]/30 to-transparent" />
+                <MaskReveal
+                  delay={idx * 0.12}
+                  className="relative h-[440px] sm:h-[500px] overflow-hidden rounded-md"
+                >
+                  <img
+                    src={item.image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover arch-image-zoom"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160C10]/90 via-[#160C10]/25 to-transparent transition-opacity duration-500 group-hover:opacity-100 opacity-90" />
 
-                <div className="absolute inset-x-4 bottom-4">
-                  <GlassPanel variant="dark" className="p-5">
-                    <div className="flex items-center justify-between text-xs text-[#DFBE7D]">
-                      <span className="font-numeric font-medium">{item.index}. Vertente</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <div className="absolute inset-x-6 bottom-6">
+                    <div className="flex items-end justify-between gap-4">
+                      <h3 className="font-editorial text-4xl sm:text-[44px] font-medium leading-none text-[#F8F5F1]">
+                        {item.title}
+                      </h3>
+                      <span className="mb-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#DFBE7D]/40 text-[#DFBE7D] transition-colors duration-300 group-hover:bg-[#DFBE7D] group-hover:text-[#160C10]">
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
                     </div>
-                    <h3 className="mt-2 font-editorial text-3xl font-medium text-[#F8F5F1]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#D8CBD0]">
+                    <p className="hover-reveal mt-4 max-w-[36ch] text-[13px] leading-relaxed text-[#E6DCE0]">
                       {item.description}
                     </p>
-                  </GlassPanel>
-                </div>
-              </motion.button>
+                  </div>
+                </MaskReveal>
+                <span className="sr-only">Ver projetos {item.title}</span>
+              </button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. SELECTED WORKS BENTO — Obsidian Wine architectural gallery */}
-      <section className="bg-[#160C10] py-20 sm:py-28 text-[#F8F5F1] architectural-grid-dark">
+      {/* 4. SELECTED WORKS */}
+      <section className="bg-[#160C10] py-24 sm:py-32 text-[#F8F5F1]">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-xs font-semibold tracking-wide text-[#DFBE7D]">
-                Obras Selecionadas
-              </p>
-              <h2 className="mt-2 font-editorial text-3xl sm:text-5xl font-medium leading-tight text-[#F8F5F1]">
-                Portfólio Curado
-              </h2>
-            </div>
+            <h2 className="font-editorial display-lg font-medium text-[#F8F5F1]">
+              Portfólio <em className="font-normal italic text-[#EBD099]">curado</em>
+            </h2>
             <button
               type="button"
               onClick={() => onNavigate('projetos')}
-              className="focus-ring-dark inline-flex items-center gap-2 self-start rounded-xl border border-[#DFBE7D]/30 bg-[#221218] px-5 py-3 text-xs font-semibold text-[#F8F5F1] hover:border-[#DFBE7D] hover:text-[#DFBE7D] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="focus-ring-dark ui-press inline-flex items-center gap-2 self-start md:self-auto rounded-lg border border-[#DFBE7D]/30 px-5 py-3 text-xs font-semibold text-[#F8F5F1] hover:border-[#DFBE7D] hover:text-[#EBD099] whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Ver todos os 9 projetos
-              <ArrowRight className="h-3.5 w-3.5 text-[#DFBE7D]" />
+              Ver todos os {PROJECTS.length} projetos
+              <ArrowRight className="h-3.5 w-3.5 text-[#DFBE7D]" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-16 lg:grid-cols-12">
             {featuredProjects.map((project, index) => {
-              const spanClass =
-                index === 0 || index === 3 ? 'lg:col-span-7' : 'lg:col-span-5';
+              const wide = index % 4 === 0 || index % 4 === 3;
               return (
-                <div key={project.id} className={spanClass}>
+                <div key={project.id} className={wide ? 'lg:col-span-7' : 'lg:col-span-5'}>
                   <ProjectCard
                     project={project}
                     onSelect={onSelectProject}
                     variant="dark"
-                    featuredLayout={index === 0 || index === 3}
+                    featuredLayout={wide}
+                    // 7/12 at 16:10 and 5/12 at 9:8 share a height (gaps included), so rows align.
+                    aspectClass={wide ? 'aspect-[16/10]' : 'aspect-[16/10] lg:aspect-[9/8]'}
+                    revealDelay={index % 2 === 1 ? 0.12 : 0}
                   />
                 </div>
               );
@@ -271,206 +308,230 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
         </div>
       </section>
 
-      {/* 5. ATELIER & LEADERSHIP SPLIT */}
-      <section className="bg-[#F8F5F1] py-20 sm:py-28">
+      {/* 5. ATELIER & LEADERSHIP */}
+      <section className="bg-[#F8F5F1] py-24 sm:py-32">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-5 relative overflow-hidden rounded-2xl border border-[#6B1D2F]/18 min-h-[380px]">
-              <img
-                src={ATELIER_IMAGE}
-                alt="Mesa de trabalho do estúdio Stefanelli com amostras de travertino, latão e plantas baixas"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-x-4 bottom-4">
-                <GlassPanel variant="light" className="p-4">
-                  <div className="flex items-center justify-between text-xs text-[#473239]">
-                    <span className="font-semibold text-[#6B1D2F]">Atelier Sorocaba</span>
-                    <span className="font-numeric font-medium text-[#7A5518]">Jardim Emília</span>
-                  </div>
-                  <p className="mt-1 text-xs text-[#473239]">
-                    Curadoria tátil de pedras naturais, lâminas de madeira e tecidos nobres.
-                  </p>
-                </GlassPanel>
-              </div>
-            </div>
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+            <figure className="lg:col-span-5">
+              <MaskReveal className="relative aspect-[4/5] overflow-hidden rounded-md">
+                <img
+                  src={ATELIER_IMAGE}
+                  alt="Mesa de trabalho do estúdio Stefanelli com amostras de travertino, latão e plantas baixas"
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              </MaskReveal>
+              <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-t border-[#6B1D2F]/14 pt-3 text-xs text-[#473239]">
+                <span>
+                  <span className="font-semibold text-[#6B1D2F]">Atelier Sorocaba</span> — curadoria
+                  tátil de pedras naturais, lâminas de madeira e tecidos nobres.
+                </span>
+                <span className="shrink-0 font-medium text-[#7A5518]">Jardim Emília</span>
+              </figcaption>
+            </figure>
 
-            <div className="lg:col-span-7 flex flex-col justify-between py-2">
-              <div>
-                <p className="text-xs font-semibold tracking-wide text-[#6B1D2F]">
-                  O Escritório
-                </p>
-                <h2 className="mt-2 font-editorial text-3xl sm:text-5xl font-medium leading-tight text-[#1D1216]">
-                  Sensibilidade autoral aliada ao rigor da engenharia.
-                </h2>
-                <p className="mt-6 text-base leading-relaxed text-[#473239]">
-                  À frente do escritório Stefanelli — Arquitetura &amp; Interiores,{' '}
-                  <strong className="font-semibold text-[#1D1216]">Francine Stefanelli</strong>{' '}
-                  soma mais de 20 anos de trajetória como designer de interiores e gestora de obras
-                  completas, em parceria societária com a arquiteta{' '}
-                  <strong className="font-semibold text-[#1D1216]">Larissa Andrade</strong>,
-                  pós-graduanda em Engenharia Civil pela Facens.
-                </p>
-                <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#5F4850]">
-                  Nossa missão é traduzir a personalidade de quem habita ou trabalha no espaço,
-                  combinando estética, ergonomia e acabamentos que evocam bem-estar real.
-                </p>
-              </div>
+            <div className="lg:col-span-7 lg:pt-6">
+              <h2 className="font-editorial display-lg font-medium text-[#1D1216]">
+                Sensibilidade autoral aliada ao rigor da engenharia.
+              </h2>
+              <p className="mt-8 max-w-[62ch] text-base sm:text-[17px] leading-relaxed text-[#473239]">
+                À frente do escritório Stefanelli — Arquitetura &amp; Interiores,{' '}
+                <strong className="font-semibold text-[#1D1216]">Francine Stefanelli</strong> soma
+                mais de 20 anos de trajetória como designer de interiores e gestora de obras
+                completas, em parceria societária com a arquiteta{' '}
+                <strong className="font-semibold text-[#1D1216]">Larissa Andrade</strong>,
+                pós-graduanda em Engenharia Civil pela Facens.
+              </p>
+              <p className="mt-4 max-w-[62ch] text-sm sm:text-base leading-relaxed text-[#5F4850]">
+                Nossa missão é traduzir a personalidade de quem habita ou trabalha no espaço,
+                combinando estética, ergonomia e acabamentos que evocam bem-estar real.
+              </p>
 
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <GlassPanel className="p-5">
-                  <Compass className="h-5 w-5 text-[#6B1D2F]" />
-                  <h3 className="mt-3 text-sm font-semibold text-[#1D1216]">
-                    Identidade Sob Medida
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#473239]">
+              <dl className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2">
+                <div className="border-t border-[#1D1216] pt-4">
+                  <dt className="font-editorial text-2xl font-medium text-[#1D1216]">
+                    Identidade sob medida
+                  </dt>
+                  <dd className="mt-2 text-sm leading-relaxed text-[#473239]">
                     Nenhuma fórmula pronta: cada traço parte da escuta genuína das necessidades e
                     referências do cliente.
-                  </p>
-                </GlassPanel>
-
-                <GlassPanel className="p-5">
-                  <Layers className="h-5 w-5 text-[#7A5518]" />
-                  <h3 className="mt-3 text-sm font-semibold text-[#1D1216]">
-                    Do Conceito à Entrega
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#473239]">
+                  </dd>
+                </div>
+                <div className="border-t border-[#1D1216] pt-4">
+                  <dt className="font-editorial text-2xl font-medium text-[#1D1216]">
+                    Do conceito à entrega
+                  </dt>
+                  <dd className="mt-2 text-sm leading-relaxed text-[#473239]">
                     Compatibilização técnica, caderno executivo detalhado e acompanhamento de obra
                     até a ambientação final.
-                  </p>
-                </GlassPanel>
-              </div>
+                  </dd>
+                </div>
+              </dl>
 
-              <div className="mt-8">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('quem-somos')}
-                  className="focus-ring inline-flex items-center gap-2 rounded-xl bg-[#6B1D2F] px-6 py-3.5 text-xs font-semibold text-[#F8F5F1] hover:bg-[#4F1321] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  Ler nossa história completa
-                  <ArrowRight className="h-3.5 w-3.5 text-[#DFBE7D]" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('quem-somos')}
+                className="focus-ring ui-press mt-12 inline-flex items-center gap-2 rounded-lg bg-[#6B1D2F] px-6 py-3.5 text-sm font-semibold text-[#F8F5F1] hover:bg-[#4F1321] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Ler nossa história completa
+                <ArrowRight className="h-4 w-4 text-[#DFBE7D]" aria-hidden="true" />
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. INTERACTIVE METHODOLOGY — Champagne Linen section with Vinho active state */}
-      <section className="border-t border-[#6B1D2F]/14 bg-[#EFE9E1] py-20 sm:py-24">
+      {/* 6. METHOD — a real tab set; the progress rule carries the sequence. */}
+      <section className="border-t border-[#6B1D2F]/12 bg-[#EFE9E1] py-24 sm:py-32">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wide text-[#6B1D2F]">
-              Método Stefanelli
-            </p>
-            <h2 className="mt-2 font-editorial text-3xl sm:text-4xl font-medium leading-tight text-[#1D1216]">
-              Quatro etapas transparentes da primeira conversa às chaves na mão.
-            </h2>
-          </div>
+          <h2 className="max-w-[26ch] font-editorial display-md font-medium text-[#1D1216]">
+            Método Stefanelli: quatro etapas transparentes da primeira conversa às chaves na mão.
+          </h2>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Stage Selector Buttons */}
-            <div className="flex flex-col gap-2.5 lg:col-span-5">
+          <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+            <div
+              className="flex flex-col lg:col-span-5"
+              role="tablist"
+              aria-label="Etapas do método"
+              aria-orientation="vertical"
+            >
               {PROCESS_STAGES.map((stage, index) => {
                 const isActive = index === activeStageIndex;
                 return (
                   <button
                     key={stage.number}
+                    id={`etapa-tab-${index}`}
                     type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls="etapa-painel"
+                    tabIndex={isActive ? 0 : -1}
                     onClick={() => setActiveStageIndex(index)}
-                    className={`${isActive ? 'focus-ring-dark' : 'focus-ring'} flex items-center justify-between rounded-2xl px-5 py-4 text-left transition-all duration-200 cursor-pointer border ${
-                      isActive
-                        ? 'bg-[#6B1D2F] text-[#F8F5F1] border-[#6B1D2F] shadow-lg'
-                        : 'bg-white/80 text-[#1D1216] border-[#6B1D2F]/14 hover:bg-white'
-                    }`}
+                    onKeyDown={(event) => handleStageKeyDown(event, index)}
+                    className="focus-ring group relative flex items-center gap-5 border-b border-[#6B1D2F]/14 py-5 text-left cursor-pointer first:border-t"
                   >
-                    <div className="flex items-center gap-4 min-w-0">
+                    {isActive && (
+                      <motion.span
+                        layoutId="stage-active-bg"
+                        transition={{ type: 'spring', stiffness: 360, damping: 38 }}
+                        className="absolute inset-x-0 inset-y-[-1px] -mx-4 rounded-md bg-[#6B1D2F]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span
+                      className={`relative font-numeric text-sm font-semibold shrink-0 transition-colors ${
+                        isActive ? 'text-[#DFBE7D]' : 'text-[#7A5518]'
+                      }`}
+                    >
+                      {stage.number}
+                    </span>
+                    <span className="relative min-w-0 flex-1">
                       <span
-                        className={`font-numeric text-sm font-semibold shrink-0 ${
-                          isActive ? 'text-[#DFBE7D]' : 'text-[#6B1D2F]'
+                        className={`block font-editorial text-2xl font-medium leading-tight transition-colors ${
+                          isActive ? 'text-[#F8F5F1]' : 'text-[#1D1216] group-hover:text-[#6B1D2F]'
                         }`}
                       >
-                        {stage.number}.
+                        {stage.title}
                       </span>
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold truncate">{stage.title}</p>
-                        <p
-                          className={`text-xs truncate ${
-                            isActive ? 'text-[#E6DCE0]' : 'text-[#5F4850]'
-                          }`}
-                        >
-                          {stage.subtitle}
-                        </p>
-                      </div>
-                    </div>
+                      <span
+                        className={`mt-0.5 block text-xs truncate transition-colors ${
+                          isActive ? 'text-[#E6DCE0]' : 'text-[#5F4850]'
+                        }`}
+                      >
+                        {stage.subtitle}
+                      </span>
+                    </span>
                     <ArrowRight
-                      className={`h-4 w-4 shrink-0 transition-transform ${
-                        isActive ? 'translate-x-0.5 text-[#DFBE7D]' : 'text-[#6B1D2F]'
+                      className={`relative h-4 w-4 shrink-0 transition-all duration-300 ${
+                        isActive
+                          ? 'translate-x-0 text-[#DFBE7D] opacity-100'
+                          : '-translate-x-1 text-[#6B1D2F] opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
                       }`}
+                      aria-hidden="true"
                     />
                   </button>
                 );
               })}
             </div>
 
-            {/* Active Stage Glassmorphic Detail Card */}
-            <div className="lg:col-span-7">
-              <GlassPanel className="flex h-full flex-col justify-between p-7 sm:p-10">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeStage.number}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <div className="flex items-center justify-between text-xs text-[#6B1D2F]">
-                      <span className="font-numeric font-semibold">
-                        Etapa {activeStage.number} de 04
-                      </span>
-                      <span className="font-medium text-[#7A5518]">{activeStage.subtitle}</span>
-                    </div>
+            <div
+              id="etapa-painel"
+              role="tabpanel"
+              aria-labelledby={`etapa-tab-${activeStageIndex}`}
+              className="relative lg:col-span-7 overflow-hidden rounded-md surface-paper p-7 sm:p-10"
+            >
+              <div className="absolute inset-x-0 top-0 h-[2px] bg-[#6B1D2F]/10" aria-hidden="true">
+                <motion.div
+                  className="h-full origin-left bg-[#6B1D2F]"
+                  animate={{ scaleX: (activeStageIndex + 1) / PROCESS_STAGES.length }}
+                  transition={{ duration: 0.7, ease: EASE_ARCH }}
+                />
+              </div>
 
-                    <h3 className="mt-4 font-editorial text-3xl sm:text-4xl font-medium text-[#1D1216]">
-                      {activeStage.title}
-                    </h3>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={activeStage.number}
+                  initial={{ opacity: 0, y: 12, filter: 'blur(3px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, y: -6, transition: { duration: 0.14 } }}
+                  transition={{ duration: 0.4, ease: EASE_ARCH }}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-numeric font-semibold text-[#6B1D2F]">
+                      Etapa {activeStage.number} de {totalStages}
+                    </span>
+                    <span className="font-medium text-[#7A5518]">{activeStage.subtitle}</span>
+                  </div>
 
-                    <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#473239]">
-                      {activeStage.description}
-                    </p>
+                  <h3 className="mt-5 font-editorial text-4xl sm:text-5xl font-medium leading-[1.02] text-[#1D1216]">
+                    {activeStage.title}
+                  </h3>
 
-                    <div className="mt-8 border-t border-[#6B1D2F]/14 pt-6">
-                      <p className="text-xs font-semibold text-[#6B1D2F]">Entregáveis desta fase</p>
-                      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#1D1216]">
-                        {activeStage.deliverables.map((deliverable) => (
-                          <span key={deliverable} className="inline-flex items-center gap-2">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#7A5518]" />
-                            {deliverable}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </GlassPanel>
+                  <p className="mt-5 max-w-[58ch] text-sm sm:text-base leading-relaxed text-[#473239]">
+                    {activeStage.description}
+                  </p>
+
+                  <div className="mt-10 border-t border-[#6B1D2F]/14 pt-6">
+                    <p className="text-xs font-semibold text-[#6B1D2F]">Entregáveis desta fase</p>
+                    <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm text-[#1D1216] sm:grid-cols-2">
+                      {activeStage.deliverables.map((deliverable, i) => (
+                        <motion.li
+                          key={deliverable}
+                          initial={{ opacity: 0, x: -6 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.35, delay: 0.12 + i * 0.05, ease: EASE_ARCH }}
+                          className="flex items-center gap-2.5"
+                        >
+                          <span className="h-px w-3 bg-[#7A5518]" aria-hidden="true" />
+                          {deliverable}
+                        </motion.li>
+                      ))}
+                    </ul>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 7. CLOSING INVITATION CTA — Signature Vinho Profundo card with Dourado CTA */}
-      <section className="bg-[#F8F5F1] py-20 sm:py-24">
+      {/* 7. CLOSING INVITATION */}
+      <section className="bg-[#F8F5F1] py-24 sm:py-28">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#5B1728] via-[#46101E] to-[#220B12] p-8 sm:p-12 lg:p-16 text-[#F8F5F1] border border-[#DFBE7D]/25 architectural-grid-dark">
-            <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-              <div className="max-w-2xl">
-                <p className="text-xs font-semibold tracking-wide text-[#DFBE7D]">
-                  Novo Projeto
-                </p>
-                <h2 className="mt-2 font-editorial text-3xl sm:text-5xl font-medium leading-tight">
-                  Vamos dar forma ao seu próximo endereço em Sorocaba?
+          <div className="relative overflow-hidden rounded-md bg-[#4A1220] p-8 sm:p-14 lg:p-20 text-[#F8F5F1]">
+            <div
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_100%_0%,#6B1D2F_0%,transparent_60%),radial-gradient(90%_80%_at_0%_100%,#220B12_0%,transparent_70%)]"
+              aria-hidden="true"
+            />
+            <div className="relative flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
+              <div className="max-w-3xl">
+                <h2 className="max-w-[17ch] font-editorial display-lg font-medium">
+                  Vamos dar forma ao seu próximo endereço em{' '}
+                  <em className="font-normal italic text-[#EBD099]">Sorocaba?</em>
                 </h2>
-                <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#E6DCE0]">
+                <p className="mt-6 max-w-[48ch] text-sm sm:text-base leading-relaxed text-[#E6DCE0]">
                   Agende uma conversa inicial no escritório da Av. Washington Luiz ou envie as
                   informações preliminares do seu imóvel ou empresa.
                 </p>
@@ -478,10 +539,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
               <button
                 type="button"
                 onClick={() => onNavigate('contato')}
-                className="focus-ring-dark inline-flex items-center gap-2.5 rounded-xl bg-[#DFBE7D] px-7 py-4 text-sm font-semibold text-[#160C10] hover:bg-[#EBD099] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="focus-ring-dark ui-press inline-flex items-center gap-2.5 rounded-lg bg-[#DFBE7D] px-7 py-4 text-sm font-semibold text-[#160C10] hover:bg-[#EBD099] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Agendar Conversa Inicial
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>

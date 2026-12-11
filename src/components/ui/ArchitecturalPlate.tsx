@@ -1,5 +1,7 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { ProjectItem } from '../../types/portfolio';
+import { EASE_ARCH } from './Motion';
 
 interface ArchitecturalPlateProps {
   project: ProjectItem;
@@ -70,13 +72,19 @@ export const ArchitecturalPlate: React.FC<ArchitecturalPlateProps> = ({ project,
       </div>
 
       <div className="my-auto flex items-center justify-center py-2">
-        <svg
+        {/* The plate is "drawn" left to right, like a pen crossing the sheet. */}
+        <motion.svg
+          key={project.id}
           viewBox="0 0 320 220"
           className={`w-full ${compact ? 'max-h-36' : 'max-h-56'} text-[#F8F5F1]/80`}
           aria-hidden="true"
+          initial={{ clipPath: 'inset(0% 100% 0% 0%)', opacity: 0.4 }}
+          whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.4, delay: 0.15, ease: EASE_ARCH }}
         >
           {BLUEPRINT_PATHS[project.blueprintVariant]}
-        </svg>
+        </motion.svg>
       </div>
 
       <div className="flex items-end justify-between gap-4 border-t border-[#DFBE7D]/18 pt-3">
