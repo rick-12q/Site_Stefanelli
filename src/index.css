@@ -5,6 +5,19 @@
    Calibrated for WCAG 2.2 Level AA contrast (>= 4.5:1 body, >= 3:1 UI/focus).
    ========================================================================== */
 
+/* Precision over softness: architecture is drawn with sharp corners.
+   Overriding the radius scale here re-tunes every rounded-* utility at once. */
+@theme {
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 6px;
+
+  --ease-arch: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-arch-in: cubic-bezier(0.7, 0, 0.84, 0);
+}
+
 :root {
   /* 60% Neutral Architectural Canvases */
   --canvas-alabaster: #f8f5f1;
@@ -13,7 +26,7 @@
   --canvas-velvet: #221218;
 
   /* 30% Structural Surfaces & Typography */
-  --surface-paper: #ffffff;
+  --surface-paper: #fffdfa;
   --ink-primary: #1d1216;
   --ink-secondary: #473239;
   --ink-muted: #5f4850;
@@ -32,136 +45,287 @@
   /* Typography Families */
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-num: "Outfit", "Plus Jakarta Sans", sans-serif;
+  --font-num: "Plus Jakarta Sans", -apple-system, sans-serif;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 96px;
     font-family: var(--font-sans);
     background-color: var(--canvas-alabaster);
     color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: rgba(107, 29, 47, 0.45) var(--canvas-linen);
   }
 
   body {
     overflow-x: hidden;
     background-color: var(--canvas-alabaster);
     color: var(--ink-primary);
+    caret-color: var(--accent-wine);
   }
 
   h1,
   h2,
   h3 {
     text-wrap: balance;
+    font-kerning: normal;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
   }
 
   ::selection {
-    background-color: rgba(107, 29, 47, 0.2);
+    background-color: rgba(107, 29, 47, 0.18);
     color: var(--ink-primary);
+  }
+
+  img {
+    /* Avoid the grey flash while photographs decode. */
+    background-color: var(--canvas-velvet);
   }
 }
 
 /* Editorial & Architectural Typography Utilities */
 .font-editorial {
   font-family: var(--font-serif);
+  font-feature-settings: "liga", "kern";
 }
 
 .font-numeric {
   font-family: var(--font-num);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.01em;
+}
+
+/* Display scale — fluid, capped, with optical tightening. */
+.display-xl {
+  font-size: clamp(2.75rem, 1.4rem + 5.4vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.display-lg {
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.display-md {
+  font-size: clamp(1.9rem, 1.4rem + 1.9vw, 3.1rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
 }
 
 /* ==========================================================================
-   Architectural Glassmorphism System (Vinho & Champagne Gold Tint)
+   Surfaces
+   Glass is reserved for elements that genuinely float over photography or
+   scrolling content (navigation, image captions). Everything else is paper.
    ========================================================================== */
+.surface-paper {
+  background: var(--surface-paper);
+  border: 1px solid var(--border-hairline);
+}
+
+.surface-ink {
+  background: var(--canvas-velvet);
+  border: 1px solid var(--border-hairline-dark);
+}
+
+/* Kept for backwards compatibility with GlassPanel consumers. */
 .glass-surface-light {
-  background: rgba(255, 252, 248, 0.8);
-  backdrop-filter: blur(20px) saturate(155%);
-  -webkit-backdrop-filter: blur(20px) saturate(155%);
-  border: 1px solid rgba(107, 29, 47, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 18px 44px -22px rgba(29, 18, 22, 0.16);
+  background: var(--surface-paper);
+  border: 1px solid var(--border-hairline);
 }
 
 .glass-surface-dark {
-  background: rgba(24, 11, 16, 0.74);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  background: rgba(22, 12, 16, 0.62);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid rgba(223, 190, 125, 0.2);
-  box-shadow:
-    inset 0 1px 0 rgba(223, 190, 125, 0.14),
-    0 24px 54px -20px rgba(0, 0, 0, 0.56);
 }
 
 .glass-nav-floating {
-  background: rgba(248, 245, 241, 0.86);
-  backdrop-filter: blur(20px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
-  border: 1px solid rgba(107, 29, 47, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.88),
-    0 12px 32px -16px rgba(29, 18, 22, 0.16);
+  background: rgba(248, 245, 241, 0.82);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(107, 29, 47, 0.12);
+  box-shadow: 0 10px 30px -18px rgba(29, 18, 22, 0.22);
 }
 
 .glass-nav-hero {
-  background: rgba(22, 12, 16, 0.58);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(223, 190, 125, 0.22);
-  box-shadow:
-    inset 0 1px 0 rgba(223, 190, 125, 0.14),
-    0 14px 36px -16px rgba(0, 0, 0, 0.5);
+  background: rgba(22, 12, 16, 0.28);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(223, 190, 125, 0.16);
 }
 
-/* Architectural Grid Textures */
-.architectural-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(107, 29, 47, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(107, 29, 47, 0.045) 1px, transparent 1px);
-  background-size: 36px 36px;
-}
-
+/* Blueprint grid — only for technical plates (ArchitecturalPlate). */
 .architectural-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(223, 190, 125, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(223, 190, 125, 0.055) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(to right, rgba(223, 190, 125, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(223, 190, 125, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Subtle Architectural Image Zoom Curve */
+/* ==========================================================================
+   Interaction primitives (unlayered: they win over utility transitions)
+   ========================================================================== */
+
+/* Photographs breathe on hover — the child moves, never the hit target. */
 .arch-image-zoom {
-  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 900ms var(--ease-arch),
+    filter 600ms var(--ease-arch);
+  transform-origin: 50% 60%;
 }
 
-.group:hover .arch-image-zoom {
-  transform: scale(1.04);
+@media (hover: hover) {
+  .group:hover .arch-image-zoom {
+    transform: scale(1.045);
+  }
+}
+
+/* Tactile press feedback + arrow nudge on calls to action. */
+.ui-press {
+  transition:
+    color 200ms var(--ease-arch),
+    background-color 200ms var(--ease-arch),
+    border-color 200ms var(--ease-arch),
+    box-shadow 200ms var(--ease-arch),
+    transform 160ms var(--ease-arch);
+}
+
+.ui-press:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.ui-press svg {
+  transition: transform 320ms var(--ease-arch);
+}
+
+@media (hover: hover) {
+  /* Only forward-pointing arrows nudge; back/close/up icons stay put. */
+  .ui-press:hover > svg.lucide-arrow-right,
+  .ui-press:hover > svg.lucide-send {
+    transform: translateX(3px);
+  }
+}
+
+/* Animated hairline underline for text links. */
+.link-rule {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition:
+    background-size 420ms var(--ease-arch),
+    color 200ms var(--ease-arch);
+}
+
+@media (hover: hover) {
+  .link-rule:hover,
+  .group:hover .link-rule {
+    background-size: 100% 1px;
+  }
+}
+
+.link-rule:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Hover-only disclosure: always visible on touch devices. */
+@media (hover: hover) {
+  .hover-reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 420ms var(--ease-arch),
+      transform 520ms var(--ease-arch);
+  }
+
+  .group:hover .hover-reveal,
+  .group:focus-visible .hover-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 60ms;
+  }
+}
+
+/* Scroll cue in the hero. */
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.scroll-cue-line {
+  animation: scroll-cue 2.4s var(--ease-arch) infinite;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  transition: transform 200ms var(--ease-arch);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* WCAG 2.2 AA Accessible Focus Indicators (SC 2.4.11 & 2.4.13) */
 .focus-ring:focus-visible {
   outline: 2px solid var(--accent-wine);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .focus-ring-dark:focus-visible {
   outline: 2px solid var(--accent-gold-dark-surface);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+input.focus-ring:focus-visible,
+textarea.focus-ring:focus-visible {
+  outline-offset: 0;
+  border-color: var(--accent-wine);
 }
 
 /* Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .scroll-cue-line {
+    animation: none;
   }
 }
