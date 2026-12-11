@@ -1,3 +1,4 @@
+import { STUDIO_MEDIA } from '../config/media';
 import { ProcessStage, ProjectItem, TeamMember } from '../types/portfolio';
 
 export const STUDIO_INFO = {
@@ -28,8 +29,8 @@ export const STUDIO_INFO = {
   ],
 };
 
-export const HERO_IMAGE = '/src/assets/images/hero_stefanelli_residence_1796956403768.jpg';
-export const ATELIER_IMAGE = '/src/assets/images/studio_atelier_materials_1796956406365.jpg';
+export const HERO_IMAGE = STUDIO_MEDIA.hero;
+export const ATELIER_IMAGE = STUDIO_MEDIA.atelier;
 
 export const PROJECTS: ProjectItem[] = [
   {
@@ -41,7 +42,8 @@ export const PROJECTS: ProjectItem[] = [
     year: '2024',
     areaSqm: 540,
     featured: true,
-    image: '/src/assets/images/project_alphaville_residence_1796956404354.jpg',
+    image: STUDIO_MEDIA.projects.alphaville1.cover,
+    gallery: STUDIO_MEDIA.projects.alphaville1.gallery,
     imageAlt: 'Fachada contemporânea e estar integrado da residência Alphaville 1 Sorocaba ao entardecer',
     blueprintVariant: 'residence',
     summary:
@@ -64,7 +66,8 @@ export const PROJECTS: ProjectItem[] = [
     year: '2024',
     areaSqm: 280,
     featured: true,
-    image: '/src/assets/images/project_clinica_klie_1796956404786.jpg',
+    image: STUDIO_MEDIA.projects.clinicaKlie.cover,
+    gallery: STUDIO_MEDIA.projects.clinicaKlie.gallery,
     imageAlt: 'Recepção minimalista da Clínica Klie com balcão curvo em travertino canelado e bronze',
     blueprintVariant: 'clinic',
     summary:
@@ -87,7 +90,8 @@ export const PROJECTS: ProjectItem[] = [
     year: '2024',
     areaSqm: 360,
     featured: true,
-    image: '/src/assets/images/project_escritorio_corporativo_1796956405088.jpg',
+    image: STUDIO_MEDIA.projects.rolinoLeitao.cover,
+    gallery: STUDIO_MEDIA.projects.rolinoLeitao.gallery,
     imageAlt: 'Sala de reuniões do escritório Rolino & Leitão Advogados com divisórias de vidro canelado bronze',
     blueprintVariant: 'studio',
     summary:
@@ -110,7 +114,8 @@ export const PROJECTS: ProjectItem[] = [
     year: '2023',
     areaSqm: 470,
     featured: true,
-    image: '/src/assets/images/project_chacara_ondina_1796956406915.jpg',
+    image: STUDIO_MEDIA.projects.chacaraOndina.cover,
+    gallery: STUDIO_MEDIA.projects.chacaraOndina.gallery,
     imageAlt: 'Varanda gourmet com pergolado de madeira e pedra natural na Chácara Ondina Sorocaba',
     blueprintVariant: 'pavilion',
     summary:
@@ -132,6 +137,8 @@ export const PROJECTS: ProjectItem[] = [
     location: 'Sorocaba, SP',
     year: '2023',
     areaSqm: 410,
+    image: STUDIO_MEDIA.projects.saintPatrick.cover,
+    gallery: STUDIO_MEDIA.projects.saintPatrick.gallery,
     blueprintVariant: 'residence',
     imageAlt: 'Prancha arquitetônica e estudo espacial da residência Saint Patrick Sorocaba',
     summary:
@@ -153,6 +160,8 @@ export const PROJECTS: ProjectItem[] = [
     location: 'Sorocaba, SP',
     year: '2023',
     areaSqm: 215,
+    image: STUDIO_MEDIA.projects.clinicaInfantil.cover,
+    gallery: STUDIO_MEDIA.projects.clinicaInfantil.gallery,
     blueprintVariant: 'clinic',
     imageAlt: 'Prancha arquitetônica da Clínica Infantil com setorização lúdica e ergonômica',
     summary:
@@ -174,6 +183,8 @@ export const PROJECTS: ProjectItem[] = [
     location: 'Sorocaba, SP',
     year: '2024',
     areaSqm: 310,
+    image: STUDIO_MEDIA.projects.arboSorocaba.cover,
+    gallery: STUDIO_MEDIA.projects.arboSorocaba.gallery,
     blueprintVariant: 'pavilion',
     imageAlt: 'Estudo arquitetônico do empreendimento comercial Arbo Sorocaba',
     summary:
@@ -195,6 +206,8 @@ export const PROJECTS: ProjectItem[] = [
     location: 'Sorocaba, SP',
     year: '2024',
     areaSqm: 240,
+    image: STUDIO_MEDIA.projects.metaStudio.cover,
+    gallery: STUDIO_MEDIA.projects.metaStudio.gallery,
     blueprintVariant: 'studio',
     imageAlt: 'Planta executiva e layout técnico do ambiente corporativo Meta Studio',
     summary:
@@ -216,6 +229,8 @@ export const PROJECTS: ProjectItem[] = [
     location: 'Sorocaba, SP',
     year: '2023',
     areaSqm: 680,
+    image: STUDIO_MEDIA.projects.academiaApice.cover,
+    gallery: STUDIO_MEDIA.projects.academiaApice.gallery,
     blueprintVariant: 'fitness',
     imageAlt: 'Estudo de setorização e iluminação da Academia Ápice em Sorocaba',
     summary:

@@ -12,7 +12,7 @@ export const GlassPanel: React.FC<GlassPanelProps> = ({
   className = '',
 }) => {
   const variantClasses =
-    variant === 'dark' ? 'glass-surface-dark text-[#F6F4F0]' : 'glass-surface-light text-[#1C1917]';
+    variant === 'dark' ? 'glass-surface-dark text-[#F8F5F1]' : 'glass-surface-light text-[#1D1216]';
 
   return (
     <div className={`rounded-2xl transition-colors duration-200 ${variantClasses} ${className}`}>

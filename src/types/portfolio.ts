@@ -20,6 +20,7 @@ export interface ProjectItem {
   areaSqm: number;
   featured?: boolean;
   image?: string;
+  gallery?: string[];
   imageAlt: string;
   blueprintVariant: 'residence' | 'clinic' | 'studio' | 'pavilion' | 'fitness';
   summary: string;

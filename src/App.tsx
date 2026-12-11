@@ -47,7 +47,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F4F0] text-[#1C1917]">
+    <div className="min-h-screen flex flex-col bg-[#F8F5F1] text-[#1D1216]">
       <Navbar currentPage={currentPage} onNavigate={(page) => handleNavigate(page)} />
 
       <main className="flex-1">

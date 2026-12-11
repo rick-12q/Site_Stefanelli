@@ -1,31 +1,33 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Stefanelli Arquitetura & Interiores — Design Tokens & Organized Styles
-   Palette inspired by refined warm stone/bronze (Audatti) & obsidian
-   precision (ComandoLog), elevated with architectural glassmorphism.
+   Stefanelli Arquitetura & Interiores — Design System (Vinho & Dourado)
+   Calibrated for WCAG 2.2 Level AA contrast (>= 4.5:1 body, >= 3:1 UI/focus).
    ========================================================================== */
 
 :root {
   /* 60% Neutral Architectural Canvases */
-  --canvas-alabaster: #f6f4f0;
-  --canvas-linen: #ede9e2;
-  --canvas-obsidian: #121014;
-  --canvas-charcoal: #1a171d;
+  --canvas-alabaster: #f8f5f1;
+  --canvas-linen: #efe9e1;
+  --canvas-obsidian: #160c10;
+  --canvas-velvet: #221218;
 
   /* 30% Structural Surfaces & Typography */
   --surface-paper: #ffffff;
-  --ink-primary: #1c1917;
-  --ink-umber: #5f5440;
-  --ink-muted: #6e655c;
-  --ink-light: #f6f4f0;
-  --border-hairline: rgba(95, 84, 64, 0.14);
-  --border-hairline-dark: rgba(255, 255, 255, 0.12);
+  --ink-primary: #1d1216;
+  --ink-secondary: #473239;
+  --ink-muted: #5f4850;
+  --ink-light: #f8f5f1;
+  --ink-light-muted: #d8cbd0;
+  --border-hairline: rgba(107, 29, 47, 0.14);
+  --border-hairline-dark: rgba(223, 190, 125, 0.18);
 
-  /* 10% High-Intent Architectural Accents */
-  --accent-bronze: #a36930;
-  --accent-bronze-hover: #8b4d21;
-  --accent-champagne: #c79e73;
+  /* 10% High-Intent Vinho & Dourado Accents (WCAG 2.2 AA calibrated) */
+  --accent-wine: #6b1d2f;
+  --accent-wine-hover: #4f1321;
+  --accent-gold-dark-surface: #dfbe7d;
+  --accent-gold-dark-hover: #ebd099;
+  --accent-gold-light-surface: #7a5518;
 
   /* Typography Families */
   --font-serif: "Cormorant Garamond", Georgia, serif;
@@ -36,6 +38,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 96px;
     font-family: var(--font-sans);
     background-color: var(--canvas-alabaster);
     color: var(--ink-primary);
@@ -56,7 +59,7 @@
   }
 
   ::selection {
-    background-color: rgba(163, 105, 48, 0.22);
+    background-color: rgba(107, 29, 47, 0.2);
     color: var(--ink-primary);
   }
 }
@@ -72,60 +75,60 @@
 }
 
 /* ==========================================================================
-   Architectural Glassmorphism System
+   Architectural Glassmorphism System (Vinho & Champagne Gold Tint)
    ========================================================================== */
 .glass-surface-light {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 252, 248, 0.8);
   backdrop-filter: blur(20px) saturate(155%);
   -webkit-backdrop-filter: blur(20px) saturate(155%);
-  border: 1px solid rgba(95, 84, 64, 0.14);
+  border: 1px solid rgba(107, 29, 47, 0.14);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 18px 44px -22px rgba(28, 25, 23, 0.14);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 18px 44px -22px rgba(29, 18, 22, 0.16);
 }
 
 .glass-surface-dark {
-  background: rgba(20, 18, 24, 0.66);
+  background: rgba(24, 11, 16, 0.74);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(223, 190, 125, 0.2);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 24px 54px -20px rgba(0, 0, 0, 0.52);
+    inset 0 1px 0 rgba(223, 190, 125, 0.14),
+    0 24px 54px -20px rgba(0, 0, 0, 0.56);
 }
 
 .glass-nav-floating {
-  background: rgba(246, 244, 240, 0.78);
+  background: rgba(248, 245, 241, 0.86);
   backdrop-filter: blur(20px) saturate(165%);
   -webkit-backdrop-filter: blur(20px) saturate(165%);
-  border: 1px solid rgba(95, 84, 64, 0.13);
+  border: 1px solid rgba(107, 29, 47, 0.14);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 12px 32px -16px rgba(28, 25, 23, 0.14);
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 12px 32px -16px rgba(29, 18, 22, 0.16);
 }
 
 .glass-nav-hero {
-  background: rgba(18, 16, 20, 0.48);
+  background: rgba(22, 12, 16, 0.58);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(223, 190, 125, 0.22);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 14px 36px -16px rgba(0, 0, 0, 0.45);
+    inset 0 1px 0 rgba(223, 190, 125, 0.14),
+    0 14px 36px -16px rgba(0, 0, 0, 0.5);
 }
 
-/* Architectural Grid Texture for Blueprint & Atelier Surfaces */
+/* Architectural Grid Textures */
 .architectural-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(95, 84, 64, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(95, 84, 64, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(107, 29, 47, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(107, 29, 47, 0.045) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
 .architectural-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(223, 190, 125, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(223, 190, 125, 0.055) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
@@ -138,13 +141,15 @@
   transform: scale(1.04);
 }
 
-/* Accessible Focus Rings */
-.focus-ring {
-  outline: none;
-}
+/* WCAG 2.2 AA Accessible Focus Indicators (SC 2.4.11 & 2.4.13) */
 .focus-ring:focus-visible {
-  outline: 2px solid var(--accent-bronze);
-  outline-offset: 3px;
+  outline: 2px solid var(--accent-wine);
+  outline-offset: 2px;
+}
+
+.focus-ring-dark:focus-visible {
+  outline: 2px solid var(--accent-gold-dark-surface);
+  outline-offset: 2px;
 }
 
 /* Respect Reduced Motion Preferences */

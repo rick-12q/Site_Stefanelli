@@ -32,23 +32,23 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   );
 
   return (
-    <div className="min-h-screen bg-[#F6F4F0] pt-28 pb-24 architectural-grid-bg">
+    <div className="min-h-screen bg-[#F8F5F1] pt-28 pb-24 architectural-grid-bg">
       <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
         {/* Header Block */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col justify-between gap-6 border-b border-[#5F5440]/14 pb-10 lg:flex-row lg:items-end"
+          className="flex flex-col justify-between gap-6 border-b border-[#6B1D2F]/14 pb-10 lg:flex-row lg:items-end"
         >
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wide text-[#A36930]">
+            <p className="text-xs font-semibold tracking-wide text-[#6B1D2F]">
               Portfólio Completo · Sorocaba &amp; Região
             </p>
-            <h1 className="mt-2 font-editorial text-4xl sm:text-5xl lg:text-6xl font-medium leading-tight text-[#1C1917]">
+            <h1 className="mt-2 font-editorial text-4xl sm:text-5xl lg:text-6xl font-medium leading-tight text-[#1D1216]">
               Projetos que equilibram técnica e sensibilidade.
             </h1>
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#5F5440]">
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#473239]">
               Explore nossos trabalhos residenciais, comerciais e corporativos. Clique em qualquer
               obra para abrir a ficha completa, materialidade e prancha técnica.
             </p>
@@ -56,15 +56,15 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
 
           <GlassPanel className="px-6 py-4 flex items-center gap-6 shrink-0 self-start lg:self-auto">
             <div>
-              <p className="text-xs text-[#6E655C]">Projetos listados</p>
-              <p className="font-numeric text-2xl font-semibold text-[#1C1917]">
+              <p className="text-xs text-[#5F4850]">Projetos listados</p>
+              <p className="font-numeric text-2xl font-semibold text-[#6B1D2F]">
                 {filteredProjects.length}
               </p>
             </div>
-            <div className="h-8 w-px bg-[#5F5440]/15" aria-hidden="true" />
+            <div className="h-8 w-px bg-[#6B1D2F]/18" aria-hidden="true" />
             <div>
-              <p className="text-xs text-[#6E655C]">Área acumulada</p>
-              <p className="font-numeric text-2xl font-semibold text-[#1C1917]">
+              <p className="text-xs text-[#5F4850]">Área acumulada</p>
+              <p className="font-numeric text-2xl font-semibold text-[#1D1216]">
                 {totalArea.toLocaleString('pt-BR')} m²
               </p>
             </div>
@@ -75,7 +75,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           {/* Category Segmented Controls */}
           <div
-            className="flex flex-wrap items-center gap-1 rounded-xl bg-[#E8E2D9]/85 p-1 border border-[#5F5440]/12"
+            className="flex flex-wrap items-center gap-1 rounded-xl bg-[#EAE2D8] p-1 border border-[#6B1D2F]/14"
             role="tablist"
             aria-label="Filtrar projetos por tipologia"
           >
@@ -88,15 +88,15 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => onFilterChange(filter)}
-                  className={`focus-ring relative rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    isSelected ? 'text-[#F6F4F0]' : 'text-[#5F5440] hover:text-[#1C1917]'
+                  className={`${isSelected ? 'focus-ring-dark' : 'focus-ring'} relative rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    isSelected ? 'text-[#F8F5F1]' : 'text-[#473239] hover:text-[#6B1D2F]'
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="projects-filter-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-lg bg-[#1C1917]"
+                      className="absolute inset-0 rounded-lg bg-[#6B1D2F]"
                     />
                   )}
                   <span className="relative z-10">{filter}</span>
@@ -106,14 +106,14 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           </div>
 
           {/* Gallery vs Technical Index Toggle */}
-          <div className="flex items-center gap-1 rounded-xl bg-[#E8E2D9]/85 p-1 border border-[#5F5440]/12">
+          <div className="flex items-center gap-1 rounded-xl bg-[#EAE2D8] p-1 border border-[#6B1D2F]/14">
             <button
               type="button"
               onClick={() => setDisplayMode('gallery')}
               className={`focus-ring inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 displayMode === 'gallery'
-                  ? 'bg-white text-[#1C1917] shadow-sm'
-                  : 'text-[#5F5440] hover:text-[#1C1917]'
+                  ? 'bg-white text-[#6B1D2F] shadow-sm'
+                  : 'text-[#473239] hover:text-[#1D1216]'
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -124,8 +124,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
               onClick={() => setDisplayMode('index')}
               className={`focus-ring inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 displayMode === 'index'
-                  ? 'bg-white text-[#1C1917] shadow-sm'
-                  : 'text-[#5F5440] hover:text-[#1C1917]'
+                  ? 'bg-white text-[#6B1D2F] shadow-sm'
+                  : 'text-[#473239] hover:text-[#1D1216]'
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -167,7 +167,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-[#5F5440]/14 text-xs font-semibold text-[#5F5440]">
+                      <tr className="border-b border-[#6B1D2F]/14 text-xs font-semibold text-[#6B1D2F]">
                         <th className="py-4 px-5">Cód.</th>
                         <th className="py-4 px-5">Projeto</th>
                         <th className="py-4 px-5">Tipologia</th>
@@ -177,32 +177,39 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                         <th className="py-4 px-5 text-right">Estudo</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#5F5440]/10 text-sm">
+                    <tbody className="divide-y divide-[#6B1D2F]/10 text-sm">
                       {filteredProjects.map((project) => (
                         <tr
                           key={project.id}
                           onClick={() => onSelectProject(project)}
-                          className="group cursor-pointer hover:bg-white/70 transition-colors"
+                          className="group cursor-pointer hover:bg-white/80 transition-colors"
                         >
-                          <td className="py-4 px-5 font-numeric text-xs text-[#A36930] font-semibold">
+                          <td className="py-4 px-5 font-numeric text-xs text-[#7A5518] font-semibold">
                             {project.code}
                           </td>
-                          <td className="py-4 px-5 font-editorial text-xl font-medium text-[#1C1917] group-hover:text-[#A36930] transition-colors">
+                          <td className="py-4 px-5 font-editorial text-xl font-medium text-[#1D1216] group-hover:text-[#6B1D2F] transition-colors">
                             {project.title}
                           </td>
-                          <td className="py-4 px-5 text-xs text-[#5F5440]">{project.category}</td>
-                          <td className="py-4 px-5 text-xs text-[#6E655C]">{project.location}</td>
-                          <td className="py-4 px-5 text-right font-numeric text-xs text-[#1C1917]">
+                          <td className="py-4 px-5 text-xs text-[#473239]">{project.category}</td>
+                          <td className="py-4 px-5 text-xs text-[#5F4850]">{project.location}</td>
+                          <td className="py-4 px-5 text-right font-numeric text-xs text-[#1D1216]">
                             {project.areaSqm} m²
                           </td>
-                          <td className="py-4 px-5 text-right font-numeric text-xs text-[#6E655C]">
+                          <td className="py-4 px-5 text-right font-numeric text-xs text-[#5F4850]">
                             {project.year}
                           </td>
                           <td className="py-4 px-5 text-right">
-                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#A36930]">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onSelectProject(project);
+                              }}
+                              className="focus-ring inline-flex items-center gap-1 text-xs font-semibold text-[#6B1D2F] hover:underline cursor-pointer"
+                            >
                               Abrir
                               <ArrowUpRight className="h-3.5 w-3.5" />
-                            </span>
+                            </button>
                           </td>
                         </tr>
                       ))}
