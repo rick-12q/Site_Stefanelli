@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Stefanelli Arquitetura & Interiores — Design Tokens & Organized Styles
+   Palette inspired by refined warm stone/bronze (Audatti) & obsidian
+   precision (ComandoLog), elevated with architectural glassmorphism.
+   ========================================================================== */
+
+:root {
+  /* 60% Neutral Architectural Canvases */
+  --canvas-alabaster: #f6f4f0;
+  --canvas-linen: #ede9e2;
+  --canvas-obsidian: #121014;
+  --canvas-charcoal: #1a171d;
+
+  /* 30% Structural Surfaces & Typography */
+  --surface-paper: #ffffff;
+  --ink-primary: #1c1917;
+  --ink-umber: #5f5440;
+  --ink-muted: #6e655c;
+  --ink-light: #f6f4f0;
+  --border-hairline: rgba(95, 84, 64, 0.14);
+  --border-hairline-dark: rgba(255, 255, 255, 0.12);
+
+  /* 10% High-Intent Architectural Accents */
+  --accent-bronze: #a36930;
+  --accent-bronze-hover: #8b4d21;
+  --accent-champagne: #c79e73;
+
+  /* Typography Families */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-num: "Outfit", "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--canvas-alabaster);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--canvas-alabaster);
+    color: var(--ink-primary);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(163, 105, 48, 0.22);
+    color: var(--ink-primary);
+  }
+}
+
+/* Editorial & Architectural Typography Utilities */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-numeric {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Architectural Glassmorphism System
+   ========================================================================== */
+.glass-surface-light {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid rgba(95, 84, 64, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 18px 44px -22px rgba(28, 25, 23, 0.14);
+}
+
+.glass-surface-dark {
+  background: rgba(20, 18, 24, 0.66);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 54px -20px rgba(0, 0, 0, 0.52);
+}
+
+.glass-nav-floating {
+  background: rgba(246, 244, 240, 0.78);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(95, 84, 64, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 12px 32px -16px rgba(28, 25, 23, 0.14);
+}
+
+.glass-nav-hero {
+  background: rgba(18, 16, 20, 0.48);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 14px 36px -16px rgba(0, 0, 0, 0.45);
+}
+
+/* Architectural Grid Texture for Blueprint & Atelier Surfaces */
+.architectural-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(95, 84, 64, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(95, 84, 64, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Subtle Architectural Image Zoom Curve */
+.arch-image-zoom {
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .arch-image-zoom {
+  transform: scale(1.04);
+}
+
+/* Accessible Focus Rings */
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--accent-bronze);
+  outline-offset: 3px;
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

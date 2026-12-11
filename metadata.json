@@ -1,0 +1,6 @@
+{
+  "name": "Stefanelli Arquitetura & Interiores",
+  "description": "Portfólio editorial do escritório Stefanelli Arquitetura & Design de Interiores em Sorocaba. Projetos residenciais, comerciais e corporativos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
