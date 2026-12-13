@@ -81,8 +81,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
             transition={{ duration: 0.6, delay: 0.4, ease: EASE_ARCH }}
             className="mt-6 max-w-[58ch] text-sm sm:text-base leading-relaxed text-[#473239]"
           >
-            Atendemos em nosso escritório no Jardim Emília em Sorocaba e realizamos reuniões
-            presenciais ou online para todo o estado de São Paulo.
+            Atendimento em Sorocaba e reuniões presenciais ou online.
           </motion.p>
         </div>
 
@@ -114,13 +113,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                     tabIndex={-1}
                     className="mt-5 font-editorial text-4xl font-medium leading-tight text-[#1D1216] outline-none"
                   >
-                    Briefing registrado com sucesso, {name.split(' ')[0]}.
+                    Seu resumo está pronto, {name.split(' ')[0]}.
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-[#473239]">
                     Preparamos um resumo do seu interesse em arquitetura{' '}
                     <strong className="font-semibold text-[#6B1D2F]">{category}</strong>. Como este
                     ambiente é uma demonstração exclusivamente visual, você pode enviar este resumo
-                    diretamente para o WhatsApp oficial do escritório ou copiar os dados abaixo.
+                    pelo WhatsApp ou consultar os dados abaixo.
                   </p>
 
                   <div className="mt-6 rounded-md bg-[#EFE9E1] p-5 text-xs leading-relaxed text-[#473239] border border-[#6B1D2F]/14">
@@ -175,7 +174,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                 >
                   <div>
                     <span id="tipologia-label" className="block text-xs font-semibold text-[#473239]">
-                      Tipologia do Projeto
+                      Tipo de projeto
                     </span>
                     <div
                       className="mt-2.5 grid grid-cols-3 gap-1 rounded-lg bg-[#EAE2D8] p-1 border border-[#6B1D2F]/12"
@@ -211,7 +210,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label htmlFor="contact-name" className="block text-xs font-semibold text-[#473239]">
-                        Nome completo
+                        Nome
                       </label>
                       <input
                         id="contact-name"
@@ -282,7 +281,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
 
                   <div>
                     <label htmlFor="contact-message" className="block text-xs font-semibold text-[#473239]">
-                      Sobre o projeto e prazo desejado
+                      Conte um pouco sobre o projeto
                     </label>
                     <textarea
                       id="contact-message"
@@ -307,7 +306,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                       type="submit"
                       className="focus-ring ui-press inline-flex items-center gap-2 rounded-lg bg-[#6B1D2F] px-6 py-3.5 text-sm font-semibold text-[#F8F5F1] hover:bg-[#4F1321] whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      Preparar Briefing
+                      Preparar resumo
                       <Send className="h-3.5 w-3.5 text-[#DFBE7D]" aria-hidden="true" />
                     </button>
 
@@ -330,7 +329,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
           {/* Direct Channels & Stylized Sorocaba Vector Map */}
           <div className="flex flex-col gap-6 lg:col-span-5">
             <div className="rounded-md bg-[#160C10] p-7 sm:p-8 text-[#F8F5F1]">
-              <p className="text-xs font-semibold text-[#DFBE7D]">Canais Diretos</p>
+              <p className="text-xs font-semibold text-[#DFBE7D]">Fale conosco</p>
               <h2 className="mt-2 font-editorial text-3xl font-medium text-[#F8F5F1]">
                 Escritório Sorocaba
               </h2>

@@ -18,8 +18,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               {STUDIO_INFO.brand}
             </span>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#D8CBD0]">
-              {STUDIO_INFO.tagline} Arquitetura e Design de Interiores em Sorocaba conduzidos por
-              Francine Stefanelli e Larissa Andrade.
+              Arquitetura e interiores com identidade, técnica e cuidado em Sorocaba.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a

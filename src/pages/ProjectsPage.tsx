@@ -43,12 +43,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
         >
           <div className="max-w-3xl">
             <h1 className="font-editorial display-xl font-medium text-[#1D1216]">
-              Projetos que equilibram técnica e{' '}
-              <em className="font-normal italic text-[#6B1D2F]">sensibilidade.</em>
+              Projetos com identidade e{' '}
+              <em className="font-normal italic text-[#6B1D2F]">propósito.</em>
             </h1>
             <p className="mt-6 max-w-[58ch] text-sm sm:text-base leading-relaxed text-[#473239]">
-              Explore nossos trabalhos residenciais, comerciais e corporativos. Clique em qualquer
-              obra para abrir a ficha completa, materialidade e prancha técnica.
+              Explore projetos residenciais, comerciais e corporativos. Selecione uma obra para ver os detalhes.
             </p>
           </div>
 

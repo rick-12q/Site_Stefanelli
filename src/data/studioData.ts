@@ -5,8 +5,7 @@ export const STUDIO_INFO = {
   brand: 'STEFANELLI',
   legalName: 'Stefanelli — Arquitetura & Design de Interiores',
   tagline: 'Traduza sua essência em cada espaço.',
-  subtitle:
-    'Projetos de arquitetura e design de interiores que unem técnica construtiva, ergonomia e sofisticação atemporal em Sorocaba e região.',
+  subtitle: 'Arquitetura e interiores com identidade, técnica e cuidado em cada detalhe. Sorocaba e região.',
   address: {
     street: 'Av. Washington Luiz, 685',
     neighborhood: 'Jardim Emília',
@@ -22,10 +21,10 @@ export const STUDIO_INFO = {
     instagramUrl: 'https://www.instagram.com/stefanelli.arqdesign',
   },
   metrics: [
-    { value: '20+', label: 'Anos de atuação em interiores e arquitetura' },
-    { value: '140+', label: 'Projetos entregues da concepção à obra' },
-    { value: '3', label: 'Núcleos: Residencial, Comercial e Corporativo' },
-    { value: '100%', label: 'Acompanhamento técnico personalizado' },
+    { value: '20+', label: 'Anos de experiência' },
+    { value: '140+', label: 'Projetos realizados' },
+    { value: '3', label: 'Áreas de atuação' },
+    { value: '100%', label: 'Acompanhamento próximo' },
   ],
 };
 
@@ -47,9 +46,9 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Fachada contemporânea e estar integrado da residência Alphaville 1 Sorocaba ao entardecer',
     blueprintVariant: 'residence',
     summary:
-      'Residência unifamiliar marcada pela pureza volumétrica entre concreto aparente, pedra natural e panos de vidro em pé-direito duplo.',
+      'Residência contemporânea em concreto, pedra natural e grandes planos de vidro.',
     concept:
-      'O partido arquitetônico integra living, varanda gourmet e piscina em um eixo contínuo de luz natural, equilibrando monumentalidade e acolhimento familiar.',
+      'Living, varanda gourmet e piscina se conectam em uma composição aberta à luz natural.',
     scope: ['Projeto Arquitetônico', 'Design de Interiores', 'Luminotécnica', 'Gestão de Obra'],
     materials: [
       { name: 'Travertino Romano', finish: 'Levigado', hex: '#DDD4C6' },
@@ -71,9 +70,9 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Recepção minimalista da Clínica Klie com balcão curvo em travertino canelado e bronze',
     blueprintVariant: 'clinic',
     summary:
-      'Clínica de saúde e estética desenhada para despertar serenidade imediata por meio de curvas orgânicas, iluminação indireta e superfícies minerais.',
+      'Clínica de saúde e estética com curvas orgânicas, luz indireta e materiais naturais.',
     concept:
-      'Substituímos a frieza clínica tradicional por uma atmosfera sensorial de hotelaria boutique, com fluxo técnico rigoroso entre recepção e salas de atendimento.',
+      'Uma atmosfera acolhedora, com circulação funcional entre recepção e salas de atendimento.',
     scope: ['Arquitetura Comercial', 'Design de Interiores', 'Marcenaria Sob Medida', 'Consultoria de Mobiliário'],
     materials: [
       { name: 'Calcário Canelado', finish: 'Fosco', hex: '#D8CEBF' },
@@ -95,9 +94,9 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Sala de reuniões do escritório Rolino & Leitão Advogados com divisórias de vidro canelado bronze',
     blueprintVariant: 'studio',
     summary:
-      'Sede jurídica de linguagem sóbria e contemporânea, onde divisórias em vidro canelado bronze garantem privacidade acústica sem perder fluidez luminosa.',
+      'Escritório jurídico contemporâneo, com privacidade e integração da luz natural.',
     concept:
-      'A madeira escura e a pedra natural conferem autoridade institucional, enquanto o desenho ergonômico das estações favorece foco e confidencialidade.',
+      'Madeira escura, pedra natural e espaços pensados para foco e confidencialidade.',
     scope: ['Layout Corporativo', 'Acústica & Divisórias', 'Design de Interiores', 'Iluminação Técnica'],
     materials: [
       { name: 'Carvalho Ebanizado', finish: 'Poro Aberto', hex: '#382C25' },
@@ -119,9 +118,9 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Varanda gourmet com pergolado de madeira e pedra natural na Chácara Ondina Sorocaba',
     blueprintVariant: 'pavilion',
     summary:
-      'Pavilhão gourmet e área de convivência abraçados pela vegetação nativa, com pergolado em madeira maciça que filtra o sol da tarde.',
+      'Área gourmet integrada ao jardim, com pergolado em madeira natural.',
     concept:
-      'Materiais rústicos de alta durabilidade — pedra moledo, teca e linho — criam uma transição gentil entre a arquitetura da casa e o paisagismo.',
+      'Pedra, madeira e tecidos naturais aproximam a casa do paisagismo.',
     scope: ['Reforma Residencial', 'Área Gourmet & Lazer', 'Design de Interiores', 'Curadoria de Mobiliário'],
     materials: [
       { name: 'Pedra Natural Rústica', finish: 'Serrada', hex: '#B9A487' },
@@ -142,9 +141,9 @@ export const PROJECTS: ProjectItem[] = [
     blueprintVariant: 'residence',
     imageAlt: 'Prancha arquitetônica e estudo espacial da residência Saint Patrick Sorocaba',
     summary:
-      'Projeto completo de interiores residenciais focado em integração social, adega climatizada e suíte master com marcenaria arquitetônica.',
+      'Interiores residenciais com ambientes integrados, adega e suíte master.',
     concept:
-      'Paleta monocromática aquecida por texturas táteis de couro, lâmina natural e iluminação cênica programável para diferentes momentos do dia.',
+      'Texturas naturais e iluminação cênica criam diferentes atmosferas ao longo do dia.',
     scope: ['Design de Interiores', 'Marcenaria Executiva', 'Luminotécnica', 'Produção Final'],
     materials: [
       { name: 'Lâmina Freijó', finish: 'Matte', hex: '#9D7752' },
@@ -165,9 +164,9 @@ export const PROJECTS: ProjectItem[] = [
     blueprintVariant: 'clinic',
     imageAlt: 'Prancha arquitetônica da Clínica Infantil com setorização lúdica e ergonômica',
     summary:
-      'Espaço pediátrico concebido para reduzir a ansiedade infantil por meio de escalas proporcionais, cantos arredondados e cores suaves.',
+      'Clínica pediátrica acolhedora, com formas suaves e escala pensada para crianças.',
     concept:
-      'Cada consultório conta uma narrativa acolhedora com materiais laváveis de alta performance, iluminação confortável e setor de espera interativo.',
+      'Consultórios funcionais, materiais de fácil manutenção e espera interativa.',
     scope: ['Arquitetura Comercial', 'Ergonomia Infantil', 'Marcenaria Segura', 'Sinalização Espacial'],
     materials: [
       { name: 'Sálvia Mineral', finish: 'Acetinado', hex: '#9AA89B' },
@@ -188,9 +187,9 @@ export const PROJECTS: ProjectItem[] = [
     blueprintVariant: 'pavilion',
     imageAlt: 'Estudo arquitetônico do empreendimento comercial Arbo Sorocaba',
     summary:
-      'Ambiente comercial biofílico onde madeira, vegetação interna e grandes aberturas promovem permanência agradável e identidade memorável.',
+      'Ambiente comercial biofílico, com madeira, vegetação e luz natural.',
     concept:
-      'A circulação foi desenhada como um percurso sensorial entre áreas de atendimento, lounge de café e expositores integrados à estrutura.',
+      'Circulação fluida entre atendimento, lounge e áreas de exposição.',
     scope: ['Conceito Comercial', 'Design Biofílico', 'Detalhamento Executivo', 'Acompanhamento'],
     materials: [
       { name: 'Tauari Natural', finish: 'Verniz Fosco', hex: '#B48E65' },
@@ -211,9 +210,9 @@ export const PROJECTS: ProjectItem[] = [
     blueprintVariant: 'studio',
     imageAlt: 'Planta executiva e layout técnico do ambiente corporativo Meta Studio',
     summary:
-      'Estúdio criativo e corporativo com estações colaborativas modulares, cabines acústicas e estética industrial refinada.',
+      'Estúdio corporativo com áreas colaborativas e cabines acústicas.',
     concept:
-      'Equilíbrio preciso entre infraestrutura aparente organizada, forro acústico em nuvem e áreas de descompressão com mobiliário assinado.',
+      'Infraestrutura aparente, conforto acústico e espaços de pausa.',
     scope: ['Arquitetura Corporativa', 'Layout Dinâmico', 'Projeto Luminotécnico', 'Gestão de Fornecedores'],
     materials: [
       { name: 'Aço Corten Pintado', finish: 'Microtextura', hex: '#342F2D' },
@@ -234,9 +233,9 @@ export const PROJECTS: ProjectItem[] = [
     blueprintVariant: 'fitness',
     imageAlt: 'Estudo de setorização e iluminação da Academia Ápice em Sorocaba',
     summary:
-      'Complexo de treinamento de alto padrão com iluminação linear arquitetônica, vestiários tipo spa e zonas funcionais integradas.',
+      'Academia com iluminação arquitetônica, vestiários e áreas funcionais integradas.',
     concept:
-      'O contraste entre superfícies escuras foscas e feixes de luz quente orienta a energia dos treinos e valoriza a arquitetura do espaço.',
+      'Superfícies escuras e luz quente valorizam os ambientes de treino.',
     scope: ['Projeto Corporativo', 'Setorização Funcional', 'Vestiários & Spa', 'Iluminação Cênica'],
     materials: [
       { name: 'Piso Emborrachado Técnico', finish: 'Preto Fosco', hex: '#1F1D20' },
@@ -252,7 +251,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Francine Stefanelli',
     role: 'Fundadora & Designer de Interiores',
     credentials: '20+ anos de atuação · Membro ABD (Associação Brasileira de Design)',
-    bio: 'Sorocabana, atua há mais de duas décadas no desenvolvimento e na gestão completa de projetos, da concepção à entrega final. Pioneira no varejo de mobiliários assinados em Sorocaba, alia amor pela profissão e sensibilidade estética para traduzir a identidade de cada cliente em espaços singulares.',
+    bio: 'Com mais de 20 anos de atuação, conduz projetos de interiores da concepção à entrega. Une sensibilidade estética e gestão de obras para traduzir a identidade de cada cliente.',
     specialties: [
       'Direção Criativa',
       'Design de Interiores Autoral',
@@ -265,7 +264,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Larissa Andrade',
     role: 'Arquiteta & Sócia',
     credentials: 'Arquiteta pela Universidade de Sorocaba · Pós-graduação em Engenharia Civil pela Facens',
-    bio: 'Uniu-se ao escritório Stefanelli trazendo precisão técnica, visão estrutural e repertório contemporâneo. Na sociedade com Francine, expandiu os horizontes do estúdio ao integrar Arquitetura e Engenharia Civil ao Design de Interiores, garantindo obras funcionais, ergonômicas e belas.',
+    bio: 'Integra arquitetura, engenharia e interiores com precisão técnica, visão estrutural e atenção à funcionalidade de cada espaço.',
     specialties: [
       'Projetos Arquitetônicos',
       'Compatibilização Técnica',
@@ -281,7 +280,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
     title: 'Escuta & Essência',
     subtitle: 'Imersão no estilo de vida e nos objetivos',
     description:
-      'Cada projeto começa pela escuta atenta. Mapeamos rotinas, desejos estéticos, necessidades técnicas e orçamento para traduzir a personalidade do cliente desde o primeiro traço.',
+      'Ouvimos suas necessidades, rotina, referências e orçamento para definir o ponto de partida.',
     deliverables: ['Briefing aprofundado', 'Levantamento métrico', 'Estudo de viabilidade'],
   },
   {
@@ -289,7 +288,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
     title: 'Conceito & Volumetria',
     subtitle: 'Identidade espacial e materialidade',
     description:
-      'Definimos o partido arquitetônico, fluxos ergonômicos e paleta sensorial de pedras, madeiras, metais e tecidos, apresentados com modelagem tridimensional realista.',
+      'Apresentamos conceito, layout e materiais em estudos tridimensionais.',
     deliverables: ['Estudo preliminar', 'Moodboard de materiais', 'Perspectivas 3D'],
   },
   {
@@ -297,7 +296,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
     title: 'Detalhamento Executivo',
     subtitle: 'Precisão construtiva sem improvisos',
     description:
-      'Elaboramos cadernos técnicos completos de marcenaria, luminotécnica, marmoraria, paginação e compatibilização com engenharia para execução fiel em obra.',
+      'Detalhamos os projetos e compatibilizamos as disciplinas para uma execução precisa.',
     deliverables: ['Plantas executivas', 'Detalhamento de marcenaria', 'Memorial descritivo'],
   },
   {
@@ -305,7 +304,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
     title: 'Gestão & Entrega',
     subtitle: 'Do canteiro à produção final',
     description:
-      'Acompanhamos fornecedores, cronograma e acabamentos no local, culminando na curadoria de mobiliário e decoração para entregar um espaço pronto para ser vivido.',
+      'Acompanhamos a obra e os acabamentos até a entrega do ambiente.',
     deliverables: ['Visitas técnicas', 'Curadoria de mobiliário', 'Ambientação final'],
   },
 ];

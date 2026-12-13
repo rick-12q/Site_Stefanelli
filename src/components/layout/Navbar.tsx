@@ -146,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                 : 'bg-[#6B1D2F] text-[#F8F5F1] hover:bg-[#4F1321]'
             }`}
           >
-            Solicitar Projeto
+            Fale conosco
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
 

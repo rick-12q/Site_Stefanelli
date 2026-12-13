@@ -12,17 +12,17 @@ const STUDIO_PILLARS = [
   {
     title: 'Estética & Composição',
     description:
-      'A mescla criteriosa entre estilos, proporções e paletas sensoriais cria ambientes atemporais, distantes de modismos passageiros.',
+      'Proporção, materiais e paletas que atravessam tendências.',
   },
   {
     title: 'Funcionalidade & Ergonomia',
     description:
-      'Cada centímetro é projetado para a fluidez da rotina real do usuário, unindo conforto físico, acústico e visual.',
+      'Espaços práticos, confortáveis e pensados para a rotina.',
   },
   {
     title: 'Conexão Humana',
     description:
-      'O que nos inspira é o poder da Arquitetura e do Design de conectar pessoas aos seus espaços, tornando cada cliente parte do processo.',
+      'Escuta e colaboração para criar espaços com significado.',
   },
 ];
 
@@ -37,7 +37,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               className="font-editorial display-lg font-medium text-[#1D1216]"
               delay={0.1}
               lines={[
-                'Nossa história nasce da',
+                'Arquitetura feita para',
                 <>
                   paixão por transformar <em className="font-normal italic text-[#6B1D2F]">espaços</em>
                 </>,
@@ -57,14 +57,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 multidisciplinar de profissionais dedicados.
               </p>
               <p>
-                Nossa missão é aplicar e traduzir a personalidade do cliente, fazendo com que ele se
-                sinta verdadeiramente parte do projeto. A harmonia entre estética, composições e
-                acabamentos — aliada à funcionalidade — proporciona obras completas e plenas, com
-                foco constante no conforto físico e visual.
+                Cada projeto traduz a personalidade do cliente em espaços funcionais, acolhedores e atemporais.
               </p>
               <p>
-                Cada detalhe é pensado para evocar sensações de bem-estar. Ouvimos, entendemos e
-                aplicamos aos projetos as necessidades e os desejos de quem vai viver cada ambiente.
+                Ouvimos, planejamos e acompanhamos cada etapa, do conceito à entrega.
               </p>
             </FadeUp>
           </div>
@@ -81,7 +77,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </MaskReveal>
             <blockquote className="mt-6 border-l-0 border-t border-[#6B1D2F]/20 pt-5">
               <p className="font-editorial text-2xl italic leading-snug text-[#1D1216]">
-                “Cada detalhe é pensado para evocar sensações de bem-estar ao usuário.”
+                “Espaços com identidade, pensados para a vida real.”
               </p>
               <footer className="mt-3 text-xs text-[#7A5518]">Stefanelli Associados · Sorocaba, SP</footer>
             </blockquote>
@@ -136,8 +132,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         >
           <div className="relative">
             <h2 id="filosofia-titulo" className="max-w-[18ch] font-editorial display-lg font-medium">
-              Filosofia projetual: <em className="font-normal italic text-[#EBD099]">pilares</em> de
-              cada entrega
+              O que orienta cada <em className="font-normal italic text-[#EBD099]">projeto</em>
             </h2>
 
             <dl className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
@@ -154,7 +149,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </dl>
 
             <div className="mt-14 flex flex-wrap items-center justify-between gap-5 border-t border-[#DFBE7D]/18 pt-8">
-              <p className="text-sm text-[#D8CBD0]">Quer conhecer nossas obras e materiais pessoalmente?</p>
+              <p className="text-sm text-[#D8CBD0]">Vamos conversar sobre seu projeto?</p>
               <div className="flex flex-wrap gap-3">
                 <button
                   type="button"

@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { STUDIO_MEDIA } from '../config/media';
 import { ATELIER_IMAGE, HERO_IMAGE, PROCESS_STAGES, PROJECTS, STUDIO_INFO } from '../data/studioData';
 import { PageRoute, ProjectCategory, ProjectItem } from '../types/portfolio';
@@ -22,21 +22,21 @@ const DISCIPLINES: {
     category: 'Residencial',
     title: 'Residencial',
     description:
-      'Casas contemporâneas, reformas autorais e interiores desenhados para a intimidade de cada família.',
+      'Casas e interiores feitos para a rotina de cada família.',
     image: STUDIO_MEDIA.disciplines.Residencial,
   },
   {
     category: 'Comercial',
     title: 'Comercial',
     description:
-      'Clínicas, lojas e espaços sensoriais que traduzem posicionamento de marca em experiência espacial.',
+      'Clínicas e lojas com identidade e experiência próprias.',
     image: STUDIO_MEDIA.disciplines.Comercial,
   },
   {
     category: 'Corporativo',
     title: 'Corporativo',
     description:
-      'Escritórios executivos e ambientes de trabalho que equilibram acústica, ergonomia e autoridade.',
+      'Ambientes de trabalho que unem conforto, ergonomia e identidade.',
     image: STUDIO_MEDIA.disciplines.Corporativo,
   },
 ];
@@ -126,6 +126,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href={STUDIO_INFO.contacts.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring-dark ui-press inline-flex items-center gap-2.5 rounded-lg bg-[#DFBE7D] px-6 py-3.5 text-sm font-semibold text-[#160C10] hover:bg-[#EBD099] whitespace-nowrap shrink-0"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  Falar no WhatsApp
+                </a>
                 <button
                   type="button"
                   onClick={() => onNavigate('projetos')}
@@ -162,7 +171,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
                     {spotlight.title}
                   </span>
                   <span className="mt-1.5 block text-xs leading-relaxed text-[#D8CBD0]">
-                    Concreto aparente, travertino levigado e pé-direito duplo integrados ao jardim.
+                    Concreto, pedra natural e jardim em harmonia.
                   </span>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#DFBE7D]">
                     <span className="link-rule pb-0.5">Ver ficha do projeto</span>
@@ -222,8 +231,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
               Arquitetura que conecta forma, técnica e bem-estar.
             </h2>
             <p className="md:col-span-4 md:col-start-9 max-w-[42ch] text-sm leading-relaxed text-[#473239]">
-              Cada tipologia exige uma leitura distinta de fluxo, acústica, iluminação e
-              materialidade. Selecione uma vertente para filtrar os projetos.
+              Conheça as três áreas de atuação e explore os projetos.
             </p>
           </div>
 
@@ -325,8 +333,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
               </MaskReveal>
               <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-t border-[#6B1D2F]/14 pt-3 text-xs text-[#473239]">
                 <span>
-                  <span className="font-semibold text-[#6B1D2F]">Atelier Sorocaba</span> — curadoria
-                  tátil de pedras naturais, lâminas de madeira e tecidos nobres.
+                  <span className="font-semibold text-[#6B1D2F]">Atelier Sorocaba</span> — materiais e ideias em desenvolvimento.
                 </span>
                 <span className="shrink-0 font-medium text-[#7A5518]">Jardim Emília</span>
               </figcaption>
@@ -334,7 +341,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
 
             <div className="lg:col-span-7 lg:pt-6">
               <h2 className="font-editorial display-lg font-medium text-[#1D1216]">
-                Sensibilidade autoral aliada ao rigor da engenharia.
+                Arquitetura com identidade e precisão.
               </h2>
               <p className="mt-8 max-w-[62ch] text-base sm:text-[17px] leading-relaxed text-[#473239]">
                 À frente do escritório Stefanelli — Arquitetura &amp; Interiores,{' '}
@@ -345,8 +352,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
                 pós-graduanda em Engenharia Civil pela Facens.
               </p>
               <p className="mt-4 max-w-[62ch] text-sm sm:text-base leading-relaxed text-[#5F4850]">
-                Nossa missão é traduzir a personalidade de quem habita ou trabalha no espaço,
-                combinando estética, ergonomia e acabamentos que evocam bem-estar real.
+                Criamos espaços funcionais e acolhedores, pensados para quem vive cada ambiente.
               </p>
 
               <dl className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2">
@@ -355,8 +361,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
                     Identidade sob medida
                   </dt>
                   <dd className="mt-2 text-sm leading-relaxed text-[#473239]">
-                    Nenhuma fórmula pronta: cada traço parte da escuta genuína das necessidades e
-                    referências do cliente.
+                    Cada projeto começa pelas necessidades e referências de quem vai viver o espaço.
                   </dd>
                 </div>
                 <div className="border-t border-[#1D1216] pt-4">
@@ -364,8 +369,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
                     Do conceito à entrega
                   </dt>
                   <dd className="mt-2 text-sm leading-relaxed text-[#473239]">
-                    Compatibilização técnica, caderno executivo detalhado e acompanhamento de obra
-                    até a ambientação final.
+                    Do estudo inicial ao detalhamento e acompanhamento da obra.
                   </dd>
                 </div>
               </dl>
@@ -387,7 +391,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
       <section className="border-t border-[#6B1D2F]/12 bg-[#EFE9E1] py-24 sm:py-32">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
           <h2 className="max-w-[26ch] font-editorial display-md font-medium text-[#1D1216]">
-            Método Stefanelli: quatro etapas transparentes da primeira conversa às chaves na mão.
+            Do primeiro encontro à entrega: um processo em quatro etapas.
           </h2>
 
           <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
@@ -532,8 +536,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
                   <em className="font-normal italic text-[#EBD099]">Sorocaba?</em>
                 </h2>
                 <p className="mt-6 max-w-[48ch] text-sm sm:text-base leading-relaxed text-[#E6DCE0]">
-                  Agende uma conversa inicial no escritório da Av. Washington Luiz ou envie as
-                  informações preliminares do seu imóvel ou empresa.
+                  Conte sua ideia e converse com nossa equipe sobre o próximo projeto.
                 </p>
               </div>
               <button
@@ -541,7 +544,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
                 onClick={() => onNavigate('contato')}
                 className="focus-ring-dark ui-press inline-flex items-center gap-2.5 rounded-lg bg-[#DFBE7D] px-7 py-4 text-sm font-semibold text-[#160C10] hover:bg-[#EBD099] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Agendar Conversa Inicial
+                Ir para contato
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
