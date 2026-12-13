@@ -61,7 +61,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
 
           <figure className="lg:col-span-5">
-            <MaskReveal from="center" delay={0.2} className="relative aspect-[4/5] overflow-hidden rounded-md">
+            <MaskReveal from="center" delay={0.2} className="relative aspect-[4/5] lg:aspect-[4/3] overflow-hidden rounded-md">
               <img
                 src={ATELIER_IMAGE}
                 alt="Materiais naturais, latão e desenhos técnicos sobre a mesa do escritório Stefanelli"
@@ -80,7 +80,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Leadership */}
-        <section className="mt-28 sm:mt-36" aria-labelledby="lideranca-titulo">
+        <section className="mt-20 sm:mt-24" aria-labelledby="lideranca-titulo">
           <h2 id="lideranca-titulo" className="font-editorial display-lg font-medium text-[#1D1216]">
             Sócias à frente do escritório
           </h2>
