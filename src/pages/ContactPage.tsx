@@ -217,7 +217,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Ex.: Mariana Albuquerque"
+                        placeholder="Digite seu nome"
                         autoComplete="name"
                         aria-invalid={invalid.name || undefined}
                         className={fieldClass(invalid.name)}
@@ -234,7 +234,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="voce@empresa.com.br"
+                        placeholder="Digite seu email"
                         autoComplete="email"
                         inputMode="email"
                         spellCheck={false}
@@ -255,7 +255,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="(15) 99999-9999"
+                        placeholder="Digite seu telefone"
                         autoComplete="tel"
                         inputMode="tel"
                         className={fieldClass()}
@@ -272,7 +272,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                         min={1}
                         value={area}
                         onChange={(e) => setArea(e.target.value)}
-                        placeholder="Ex.: 280"
+                        placeholder="ex 250m2"
                         inputMode="numeric"
                         className={`${fieldClass()} font-numeric`}
                       />
