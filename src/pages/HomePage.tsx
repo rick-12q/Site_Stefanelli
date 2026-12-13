@@ -77,7 +77,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
       {/* 1. HERO — the photograph is uncovered from a drawing frame, the line rises through it. */}
       <section
         ref={heroRef}
-        className="relative min-h-[86svh] w-full overflow-hidden bg-[#160C10] flex items-end pb-7 pt-28 sm:pb-9"
+        className="relative min-h-[100svh] w-full overflow-hidden bg-[#160C10] flex items-end pb-7 pt-28 sm:pb-9"
       >
         <motion.div
           className="absolute inset-0"
@@ -274,111 +274,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
                 <span className="sr-only">Ver projetos {item.title}</span>
               </button>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. SELECTED WORKS */}
-      <section className="bg-[#160C10] py-14 sm:py-16 text-[#F8F5F1]">
-        <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <h2 className="font-editorial display-lg font-medium text-[#F8F5F1]">
-              Portfólio <em className="font-normal italic text-[#EBD099]">curado</em>
-            </h2>
-            <button
-              type="button"
-              onClick={() => onNavigate('projetos')}
-              className="focus-ring-dark ui-press inline-flex items-center gap-2 self-start md:self-auto rounded-lg border border-[#DFBE7D]/30 px-5 py-3 text-xs font-semibold text-[#F8F5F1] hover:border-[#DFBE7D] hover:text-[#EBD099] whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Ver todos os {PROJECTS.length} projetos
-              <ArrowRight className="h-3.5 w-3.5 text-[#DFBE7D]" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-12">
-            {featuredProjects.map((project, index) => {
-              const wide = index % 4 === 0 || index % 4 === 3;
-              return (
-                <div key={project.id} className={wide ? 'lg:col-span-7' : 'lg:col-span-5'}>
-                  <ProjectCard
-                    project={project}
-                    onSelect={onSelectProject}
-                    variant="dark"
-                    featuredLayout={wide}
-                    // 7/12 at 16:10 and 5/12 at 9:8 share a height (gaps included), so rows align.
-                    aspectClass={wide ? 'aspect-[16/10]' : 'aspect-[16/10] lg:aspect-[9/8]'}
-                    revealDelay={index % 2 === 1 ? 0.12 : 0}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. ATELIER & LEADERSHIP */}
-      <section className="bg-[#F8F5F1] py-14 sm:py-16">
-        <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
-            <figure className="lg:col-span-5">
-              <MaskReveal className="relative aspect-[5/4] overflow-hidden rounded-md">
-                <img
-                  src={ATELIER_IMAGE}
-                  alt="Mesa de trabalho do estúdio Stefanelli com amostras de travertino, latão e plantas baixas"
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                />
-              </MaskReveal>
-              <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-t border-[#6B1D2F]/14 pt-3 text-xs text-[#473239]">
-                <span>
-                  <span className="font-semibold text-[#6B1D2F]">Atelier Sorocaba</span> — materiais e ideias em desenvolvimento.
-                </span>
-                <span className="shrink-0 font-medium text-[#7A5518]">Jardim Emília</span>
-              </figcaption>
-            </figure>
-
-            <div className="lg:col-span-7">
-              <h2 className="font-editorial display-lg font-medium text-[#1D1216]">
-                Arquitetura com identidade e precisão.
-              </h2>
-              <p className="mt-4 max-w-[62ch] text-sm sm:text-base leading-relaxed text-[#473239]">
-                À frente do escritório Stefanelli — Arquitetura &amp; Interiores,{' '}
-                <strong className="font-semibold text-[#1D1216]">Francine Stefanelli</strong> soma
-                mais de 20 anos de trajetória como designer de interiores e gestora de obras
-                completas, em parceria societária com a arquiteta{' '}
-                <strong className="font-semibold text-[#1D1216]">Larissa Andrade</strong>,
-                pós-graduanda em Engenharia Civil pela Facens.
-              </p>
-              <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="border-t border-[#1D1216] pt-4">
-                  <dt className="font-editorial text-2xl font-medium text-[#1D1216]">
-                    Identidade sob medida
-                  </dt>
-                  <dd className="mt-2 text-sm leading-relaxed text-[#473239]">
-                    Cada projeto começa pelas necessidades e referências de quem vai viver o espaço.
-                  </dd>
-                </div>
-                <div className="border-t border-[#1D1216] pt-4">
-                  <dt className="font-editorial text-2xl font-medium text-[#1D1216]">
-                    Do conceito à entrega
-                  </dt>
-                  <dd className="mt-2 text-sm leading-relaxed text-[#473239]">
-                    Do estudo inicial ao detalhamento e acompanhamento da obra.
-                  </dd>
-                </div>
-              </dl>
-
-              <button
-                type="button"
-                onClick={() => onNavigate('quem-somos')}
-                className="focus-ring ui-press mt-6 inline-flex items-center gap-2 rounded-lg bg-[#6B1D2F] px-6 py-3.5 text-sm font-semibold text-[#F8F5F1] hover:bg-[#4F1321] whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                Ler nossa história completa
-                <ArrowRight className="h-4 w-4 text-[#DFBE7D]" aria-hidden="true" />
-              </button>
-            </div>
           </div>
         </div>
       </section>
