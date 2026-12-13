@@ -349,7 +349,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(formatPhone(e.target.value, phoneCountry))}
-                        placeholder={phoneCountry === 'BR' ? '(15) 99999-9999' : 'Número de telefone'}
+                        placeholder="Número de telefone"
                         autoComplete="tel"
                         inputMode="tel"
                         aria-invalid={invalid.phone || undefined}
