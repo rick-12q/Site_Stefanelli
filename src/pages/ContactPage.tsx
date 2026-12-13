@@ -13,14 +13,14 @@ interface ContactPageProps {
 const CATEGORIES: ProjectCategory[] = ['Residencial', 'Comercial', 'Corporativo'];
 const VALID_DDDS = new Set(['11','12','13','14','15','16','17','18','19','21','22','24','27','28','31','32','33','34','35','37','38','41','42','43','44','45','46','47','48','49','51','53','54','55','61','62','63','64','65','66','67','68','69','71','73','74','75','77','79','81','82','83','84','85','86','87','88','89','91','92','93','94','95','96','97','98','99']);
 
-const onlyDigits = (value: string) => value.replace(/\\D/g, '');
+const onlyDigits = (value: string) => value.replace(/\D/g, '');
 const formatPhone = (value: string) => {
   const digits = onlyDigits(value).slice(0, 9);
-  return digits.length > 8 ? digits.replace(/^(\\d{5})(\\d{0,4})$/, '$1-$2') : digits.replace(/^(\\d{4})(\\d{0,4})$/, '$1-$2');
+  return digits.length > 8 ? digits.replace(/^(\d{5})(\d{0,4})$/, '$1-$2') : digits.replace(/^(\d{4})(\d{0,4})$/, '$1-$2');
 };
 const formatCep = (value: string) => {
   const digits = onlyDigits(value).slice(0, 8);
-  return digits.length > 5 ? digits.replace(/^(\\d{5})(\\d{0,3})$/, '$1-$2') : digits;
+  return digits.length > 5 ? digits.replace(/^(\d{5})(\d{0,3})$/, '$1-$2') : digits;
 };
 
 export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Residencial' }) => {
@@ -43,7 +43,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
-    const emailIsValid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email.trim());
+    const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
     const dddDigits = onlyDigits(ddd);
     const phoneDigits = onlyDigits(phone);
     const cepDigits = onlyDigits(cep);
