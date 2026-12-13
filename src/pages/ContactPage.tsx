@@ -150,10 +150,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                     Seu resumo está pronto, {name.split(' ')[0]}.
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-[#473239]">
-                    Preparamos um resumo do seu interesse em arquitetura{' '}
-                    <strong className="font-semibold text-[#6B1D2F]">{category}</strong>. Como este
-                    ambiente é uma demonstração exclusivamente visual, você pode enviar este resumo
-                    pelo WhatsApp ou consultar os dados abaixo.
+                    Tudo certo! Seu resumo está pronto. Clique abaixo para enviá-lo pelo WhatsApp.
                   </p>
 
                   <div className="mt-6 rounded-md bg-[#EFE9E1] p-5 text-xs leading-relaxed text-[#473239] border border-[#6B1D2F]/14">
@@ -175,7 +172,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                       rel="noopener noreferrer"
                       className="focus-ring ui-press inline-flex items-center gap-2 rounded-lg bg-[#6B1D2F] px-5 py-3.5 text-xs font-semibold text-[#F8F5F1] hover:bg-[#4F1321] whitespace-nowrap"
                     >
-                      Enviar resumo via WhatsApp
+                      Enviar pelo WhatsApp
                       <ArrowUpRight className="h-4 w-4 text-[#DFBE7D]" />
                     </a>
                     <button
