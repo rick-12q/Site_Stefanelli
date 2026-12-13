@@ -77,7 +77,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
       {/* 1. HERO — the photograph is uncovered from a drawing frame, the line rises through it. */}
       <section
         ref={heroRef}
-        className="relative min-h-[100svh] w-full overflow-hidden bg-[#160C10] flex items-end pb-10 pt-32 sm:pb-14"
+        className="relative min-h-[86svh] w-full overflow-hidden bg-[#160C10] flex items-end pb-7 pt-28 sm:pb-9"
       >
         <motion.div
           className="absolute inset-0"
@@ -119,13 +119,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
             ]}
           />
 
-          <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
             <FadeUp delay={0.85} className="lg:col-span-6">
               <p className="max-w-[48ch] text-[15px] sm:text-base leading-relaxed text-[#E6DCE0]">
                 {STUDIO_INFO.subtitle}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-3">
                 <a
                   href={STUDIO_INFO.contacts.whatsappUrl}
                   target="_blank"
@@ -187,7 +187,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
 
           <FadeUp
             delay={1.25}
-            className="mt-12 flex items-center justify-between border-t border-[#F8F5F1]/12 pt-5 text-[11px] tracking-[0.08em] text-[#D8CBD0]"
+            className="mt-7 flex items-center justify-between border-t border-[#F8F5F1]/12 pt-4 text-[11px] tracking-[0.08em] text-[#D8CBD0]"
           >
             <span>Arquitetura &amp; Design de Interiores · Sorocaba, SP</span>
             <span className="hidden sm:flex items-center gap-3" aria-hidden="true">
@@ -206,7 +206,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
           {STUDIO_INFO.metrics.map((metric, index) => (
             <div
               key={metric.label}
-              className={`flex flex-col-reverse gap-2 py-9 sm:py-11 ${
+              className={`flex flex-col-reverse gap-2 py-4 sm:py-5 ${
                 index % 2 === 1 ? 'pl-6 border-l border-[#6B1D2F]/12' : 'pr-6'
               } ${index > 1 ? 'border-t border-[#6B1D2F]/12 lg:border-t-0' : ''} ${
                 index >= 1 ? 'lg:pl-8 lg:border-l lg:border-[#6B1D2F]/12' : 'lg:pr-8'
@@ -224,7 +224,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
       </section>
 
       {/* 3. DISCIPLINES */}
-      <section className="py-24 sm:py-32 bg-[#F8F5F1]">
+      <section className="py-14 sm:py-16 bg-[#F8F5F1]">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end">
             <h2 className="md:col-span-7 font-editorial display-lg font-medium text-[#1D1216]">
@@ -235,7 +235,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
             </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
             {DISCIPLINES.map((item, idx) => (
               <button
                 key={item.category}
@@ -245,7 +245,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
               >
                 <MaskReveal
                   delay={idx * 0.12}
-                  className="relative h-[440px] sm:h-[500px] overflow-hidden rounded-md"
+                  className="relative h-[300px] sm:h-[360px] overflow-hidden rounded-md"
                 >
                   <img
                     src={item.image}
@@ -279,7 +279,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
       </section>
 
       {/* 4. SELECTED WORKS */}
-      <section className="bg-[#160C10] py-24 sm:py-32 text-[#F8F5F1]">
+      <section className="bg-[#160C10] py-14 sm:py-16 text-[#F8F5F1]">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <h2 className="font-editorial display-lg font-medium text-[#F8F5F1]">
@@ -295,7 +295,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
             </button>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-16 lg:grid-cols-12">
+          <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-12">
             {featuredProjects.map((project, index) => {
               const wide = index % 4 === 0 || index % 4 === 3;
               return (
@@ -317,11 +317,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
       </section>
 
       {/* 5. ATELIER & LEADERSHIP */}
-      <section className="bg-[#F8F5F1] py-24 sm:py-32">
+      <section className="bg-[#F8F5F1] py-14 sm:py-16">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
             <figure className="lg:col-span-5">
-              <MaskReveal className="relative aspect-[4/5] overflow-hidden rounded-md">
+              <MaskReveal className="relative aspect-[5/4] overflow-hidden rounded-md">
                 <img
                   src={ATELIER_IMAGE}
                   alt="Mesa de trabalho do estúdio Stefanelli com amostras de travertino, latão e plantas baixas"
@@ -339,11 +339,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
               </figcaption>
             </figure>
 
-            <div className="lg:col-span-7 lg:pt-6">
+            <div className="lg:col-span-7">
               <h2 className="font-editorial display-lg font-medium text-[#1D1216]">
                 Arquitetura com identidade e precisão.
               </h2>
-              <p className="mt-8 max-w-[62ch] text-base sm:text-[17px] leading-relaxed text-[#473239]">
+              <p className="mt-4 max-w-[62ch] text-sm sm:text-base leading-relaxed text-[#473239]">
                 À frente do escritório Stefanelli — Arquitetura &amp; Interiores,{' '}
                 <strong className="font-semibold text-[#1D1216]">Francine Stefanelli</strong> soma
                 mais de 20 anos de trajetória como designer de interiores e gestora de obras
@@ -351,11 +351,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
                 <strong className="font-semibold text-[#1D1216]">Larissa Andrade</strong>,
                 pós-graduanda em Engenharia Civil pela Facens.
               </p>
-              <p className="mt-4 max-w-[62ch] text-sm sm:text-base leading-relaxed text-[#5F4850]">
-                Criamos espaços funcionais e acolhedores, pensados para quem vive cada ambiente.
-              </p>
-
-              <dl className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2">
+              <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="border-t border-[#1D1216] pt-4">
                   <dt className="font-editorial text-2xl font-medium text-[#1D1216]">
                     Identidade sob medida
@@ -377,7 +373,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
               <button
                 type="button"
                 onClick={() => onNavigate('quem-somos')}
-                className="focus-ring ui-press mt-12 inline-flex items-center gap-2 rounded-lg bg-[#6B1D2F] px-6 py-3.5 text-sm font-semibold text-[#F8F5F1] hover:bg-[#4F1321] whitespace-nowrap shrink-0 cursor-pointer"
+                className="focus-ring ui-press mt-6 inline-flex items-center gap-2 rounded-lg bg-[#6B1D2F] px-6 py-3.5 text-sm font-semibold text-[#F8F5F1] hover:bg-[#4F1321] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Ler nossa história completa
                 <ArrowRight className="h-4 w-4 text-[#DFBE7D]" aria-hidden="true" />
@@ -388,13 +384,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
       </section>
 
       {/* 6. METHOD — a real tab set; the progress rule carries the sequence. */}
-      <section className="border-t border-[#6B1D2F]/12 bg-[#EFE9E1] py-24 sm:py-32">
+      <section className="border-t border-[#6B1D2F]/12 bg-[#EFE9E1] py-14 sm:py-16">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
           <h2 className="max-w-[26ch] font-editorial display-md font-medium text-[#1D1216]">
             Do primeiro encontro à entrega: um processo em quatro etapas.
           </h2>
 
-          <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-8">
             <div
               className="flex flex-col lg:col-span-5"
               role="tablist"
@@ -414,7 +410,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
                     tabIndex={isActive ? 0 : -1}
                     onClick={() => setActiveStageIndex(index)}
                     onKeyDown={(event) => handleStageKeyDown(event, index)}
-                    className="focus-ring group relative flex items-center gap-5 border-b border-[#6B1D2F]/14 py-5 text-left cursor-pointer first:border-t"
+                    className="focus-ring group relative flex items-center gap-4 border-b border-[#6B1D2F]/14 py-3 text-left cursor-pointer first:border-t"
                   >
                     {isActive && (
                       <motion.span
@@ -464,7 +460,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
               id="etapa-painel"
               role="tabpanel"
               aria-labelledby={`etapa-tab-${activeStageIndex}`}
-              className="relative lg:col-span-7 overflow-hidden rounded-md surface-paper p-7 sm:p-10"
+              className="relative lg:col-span-7 overflow-hidden rounded-md surface-paper p-5 sm:p-7"
             >
               <div className="absolute inset-x-0 top-0 h-[2px] bg-[#6B1D2F]/10" aria-hidden="true">
                 <motion.div
@@ -489,17 +485,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
                     <span className="font-medium text-[#7A5518]">{activeStage.subtitle}</span>
                   </div>
 
-                  <h3 className="mt-5 font-editorial text-4xl sm:text-5xl font-medium leading-[1.02] text-[#1D1216]">
+                  <h3 className="mt-3 font-editorial text-3xl sm:text-4xl font-medium leading-[1.02] text-[#1D1216]">
                     {activeStage.title}
                   </h3>
 
-                  <p className="mt-5 max-w-[58ch] text-sm sm:text-base leading-relaxed text-[#473239]">
+                  <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-[#473239]">
                     {activeStage.description}
                   </p>
 
-                  <div className="mt-10 border-t border-[#6B1D2F]/14 pt-6">
+                  <div className="mt-5 border-t border-[#6B1D2F]/14 pt-4">
                     <p className="text-xs font-semibold text-[#6B1D2F]">Entregáveis desta fase</p>
-                    <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm text-[#1D1216] sm:grid-cols-2">
+                    <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 text-xs text-[#1D1216] sm:grid-cols-2">
                       {activeStage.deliverables.map((deliverable, i) => (
                         <motion.li
                           key={deliverable}
@@ -522,20 +518,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
       </section>
 
       {/* 7. CLOSING INVITATION */}
-      <section className="bg-[#F8F5F1] py-24 sm:py-28">
+      <section className="bg-[#F8F5F1] py-12 sm:py-14">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
-          <div className="relative overflow-hidden rounded-md bg-[#4A1220] p-8 sm:p-14 lg:p-20 text-[#F8F5F1]">
+          <div className="relative overflow-hidden rounded-md bg-[#4A1220] p-6 sm:p-9 lg:p-12 text-[#F8F5F1]">
             <div
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_100%_0%,#6B1D2F_0%,transparent_60%),radial-gradient(90%_80%_at_0%_100%,#220B12_0%,transparent_70%)]"
               aria-hidden="true"
             />
-            <div className="relative flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
+            <div className="relative flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
               <div className="max-w-3xl">
                 <h2 className="max-w-[17ch] font-editorial display-lg font-medium">
                   Vamos dar forma ao seu próximo endereço em{' '}
                   <em className="font-normal italic text-[#EBD099]">Sorocaba?</em>
                 </h2>
-                <p className="mt-6 max-w-[48ch] text-sm sm:text-base leading-relaxed text-[#E6DCE0]">
+                <p className="mt-3 max-w-[48ch] text-sm leading-relaxed text-[#E6DCE0]">
                   Conte sua ideia e converse com nossa equipe sobre o próximo projeto.
                 </p>
               </div>
