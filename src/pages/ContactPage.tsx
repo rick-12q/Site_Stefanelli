@@ -11,17 +11,30 @@ interface ContactPageProps {
 }
 
 const CATEGORIES: ProjectCategory[] = ['Residencial', 'Comercial', 'Corporativo'];
+const VALID_DDDS = new Set(['11','12','13','14','15','16','17','18','19','21','22','24','27','28','31','32','33','34','35','37','38','41','42','43','44','45','46','47','48','49','51','53','54','55','61','62','63','64','65','66','67','68','69','71','73','74','75','77','79','81','82','83','84','85','86','87','88','89','91','92','93','94','95','96','97','98','99']);
+
+const onlyDigits = (value: string) => value.replace(/\\D/g, '');
+const formatPhone = (value: string) => {
+  const digits = onlyDigits(value).slice(0, 9);
+  return digits.length > 8 ? digits.replace(/^(\\d{5})(\\d{0,4})$/, '$1-$2') : digits.replace(/^(\\d{4})(\\d{0,4})$/, '$1-$2');
+};
+const formatCep = (value: string) => {
+  const digits = onlyDigits(value).slice(0, 8);
+  return digits.length > 5 ? digits.replace(/^(\\d{5})(\\d{0,3})$/, '$1-$2') : digits;
+};
 
 export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Residencial' }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [ddd, setDdd] = useState('');
   const [phone, setPhone] = useState('');
+  const [cep, setCep] = useState('');
   const [category, setCategory] = useState<ProjectCategory>(initialCategory);
   const [area, setArea] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [invalid, setInvalid] = useState<{ name?: boolean; email?: boolean; message?: boolean }>({});
+  const [invalid, setInvalid] = useState<{ name?: boolean; email?: boolean; ddd?: boolean; phone?: boolean; cep?: boolean; message?: boolean }>({});
   const successRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -30,22 +43,43 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
+    const emailIsValid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email.trim());
+    const dddDigits = onlyDigits(ddd);
+    const phoneDigits = onlyDigits(phone);
+    const cepDigits = onlyDigits(cep);
     const nextInvalid = {
       name: !name.trim(),
-      email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()),
+      email: !emailIsValid,
+      ddd: dddDigits.length !== 2 || !VALID_DDDS.has(dddDigits),
+      phone: phoneDigits.length !== 8 && phoneDigits.length !== 9,
+      cep: cepDigits.length !== 8,
       message: !message.trim(),
     };
     setInvalid(nextInvalid);
-    if (nextInvalid.name || nextInvalid.message) {
-      setErrorMsg('Preencha seu nome e uma breve descrição do projeto para continuarmos.');
-      document.getElementById(nextInvalid.name ? 'contact-name' : 'contact-message')?.focus();
+
+    if (Object.values(nextInvalid).some(Boolean)) {
+      if (nextInvalid.name) {
+        setErrorMsg('Informe seu nome.');
+        document.getElementById('contact-name')?.focus();
+      } else if (nextInvalid.email) {
+        setErrorMsg('Informe um e-mail válido, no formato nome@dominio.com.');
+        document.getElementById('contact-email')?.focus();
+      } else if (nextInvalid.ddd) {
+        setErrorMsg('Informe um DDD brasileiro válido com 2 dígitos.');
+        document.getElementById('contact-ddd')?.focus();
+      } else if (nextInvalid.phone) {
+        setErrorMsg('Informe um telefone com 8 ou 9 dígitos.');
+        document.getElementById('contact-phone')?.focus();
+      } else if (nextInvalid.cep) {
+        setErrorMsg('Informe um CEP válido com 8 dígitos.');
+        document.getElementById('contact-cep')?.focus();
+      } else {
+        setErrorMsg('Conte um pouco sobre o projeto para continuarmos.');
+        document.getElementById('contact-message')?.focus();
+      }
       return;
     }
-    if (nextInvalid.email) {
-      setErrorMsg('Confira o e-mail informado — ele precisa estar no formato nome@dominio.com.br.');
-      document.getElementById('contact-email')?.focus();
-      return;
-    }
+
     setErrorMsg('');
     setSubmitted(true);
     requestAnimationFrame(() => successRef.current?.focus());
@@ -57,7 +91,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
     }`;
 
   const buildWhatsappHref = () => {
-    const summary = `Olá equipe Stefanelli! Meu nome é ${name || 'Visitante'} (${email || 'sem e-mail'}). Gostaria de conversar sobre um projeto ${category}${area ? ` de aproximadamente ${area} m²` : ''}. Detalhes: ${message || 'Agendamento de reunião inicial.'}`;
+    const summary = `Olá equipe Stefanelli! Meu nome é ${name || 'Visitante'} (${email || 'sem e-mail'}). Telefone/WhatsApp: (${ddd}) ${phone}. CEP: ${cep}. Gostaria de conversar sobre um projeto ${category}${area ? ` de aproximadamente ${area} m²` : ''}. Detalhes: ${message || 'Agendamento de reunião inicial.'}`;
     return `${STUDIO_INFO.contacts.whatsappUrl}?text=${encodeURIComponent(summary)}`;
   };
 
@@ -125,7 +159,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                   <div className="mt-6 rounded-md bg-[#EFE9E1] p-5 text-xs leading-relaxed text-[#473239] border border-[#6B1D2F]/14">
                     <p>
                       <strong>Nome:</strong> {name} · <strong>E-mail:</strong> {email}
-                      {phone ? ` · ${phone}` : ''}
+                      {phone ? ` · WhatsApp: (${ddd}) ${phone}` : ''} · <strong>CEP:</strong> {cep}
                     </p>
                     <p className="mt-1">
                       <strong>Tipologia:</strong> {category}
@@ -150,7 +184,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                         setSubmitted(false);
                         setName('');
                         setEmail('');
+                        setDdd('');
                         setPhone('');
+                        setCep('');
                         setArea('');
                         setMessage('');
                         setInvalid({});
@@ -247,6 +283,25 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
+                      <label htmlFor="contact-ddd" className="block text-xs font-semibold text-[#473239]">
+                        DDD
+                      </label>
+                      <input
+                        id="contact-ddd"
+                        type="text"
+                        value={ddd}
+                        onChange={(e) => setDdd(onlyDigits(e.target.value).slice(0, 2))}
+                        placeholder="Ex.: 15"
+                        autoComplete="tel-area-code"
+                        inputMode="numeric"
+                        maxLength={2}
+                        aria-invalid={invalid.ddd || undefined}
+                        className={fieldClass(invalid.ddd)}
+                        required
+                      />
+                    </div>
+
+                    <div>
                       <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#473239]">
                         Telefone / WhatsApp
                       </label>
@@ -254,11 +309,34 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                         id="contact-phone"
                         type="tel"
                         value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
+                        onChange={(e) => setPhone(formatPhone(e.target.value))}
                         placeholder="Digite seu telefone"
-                        autoComplete="tel"
-                        inputMode="tel"
-                        className={fieldClass()}
+                        autoComplete="tel-national"
+                        inputMode="numeric"
+                        aria-invalid={invalid.phone || undefined}
+                        className={fieldClass(invalid.phone)}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="contact-cep" className="block text-xs font-semibold text-[#473239]">
+                        CEP
+                      </label>
+                      <input
+                        id="contact-cep"
+                        type="text"
+                        value={cep}
+                        onChange={(e) => setCep(formatCep(e.target.value))}
+                        placeholder="00000-000"
+                        autoComplete="postal-code"
+                        inputMode="numeric"
+                        maxLength={9}
+                        aria-invalid={invalid.cep || undefined}
+                        className={fieldClass(invalid.cep)}
+                        required
                       />
                     </div>
 
