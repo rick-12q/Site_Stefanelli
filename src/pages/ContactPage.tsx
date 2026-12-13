@@ -14,9 +14,48 @@ const CATEGORIES: ProjectCategory[] = ['Residencial', 'Comercial', 'Corporativo'
 const VALID_DDDS = new Set(['11','12','13','14','15','16','17','18','19','21','22','24','27','28','31','32','33','34','35','37','38','41','42','43','44','45','46','47','48','49','51','53','54','55','61','62','63','64','65','66','67','68','69','71','73','74','75','77','79','81','82','83','84','85','86','87','88','89','91','92','93','94','95','96','97','98','99']);
 
 const onlyDigits = (value: string) => value.replace(/\D/g, '');
-const formatPhone = (value: string) => {
-  const digits = onlyDigits(value).slice(0, 9);
-  return digits.length > 8 ? digits.replace(/^(\d{5})(\d{0,4})$/, '$1-$2') : digits.replace(/^(\d{4})(\d{0,4})$/, '$1-$2');
+const PHONE_COUNTRIES = [
+  { code: 'BR', dial: '+55', flag: '🇧🇷', name: 'Brasil' },
+  { code: 'US', dial: '+1', flag: '🇺🇸', name: 'Estados Unidos' },
+  { code: 'CA', dial: '+1', flag: '🇨🇦', name: 'Canadá' },
+  { code: 'PT', dial: '+351', flag: '🇵🇹', name: 'Portugal' },
+  { code: 'GB', dial: '+44', flag: '🇬🇧', name: 'Reino Unido' },
+  { code: 'ES', dial: '+34', flag: '🇪🇸', name: 'Espanha' },
+  { code: 'FR', dial: '+33', flag: '🇫🇷', name: 'França' },
+  { code: 'DE', dial: '+49', flag: '🇩🇪', name: 'Alemanha' },
+  { code: 'IT', dial: '+39', flag: '🇮🇹', name: 'Itália' },
+  { code: 'CH', dial: '+41', flag: '🇨🇭', name: 'Suíça' },
+  { code: 'AR', dial: '+54', flag: '🇦🇷', name: 'Argentina' },
+  { code: 'CL', dial: '+56', flag: '🇨🇱', name: 'Chile' },
+  { code: 'CO', dial: '+57', flag: '🇨🇴', name: 'Colômbia' },
+  { code: 'MX', dial: '+52', flag: '🇲🇽', name: 'México' },
+  { code: 'UY', dial: '+598', flag: '🇺🇾', name: 'Uruguai' },
+  { code: 'PY', dial: '+595', flag: '🇵🇾', name: 'Paraguai' },
+  { code: 'JP', dial: '+81', flag: '🇯🇵', name: 'Japão' },
+  { code: 'CN', dial: '+86', flag: '🇨🇳', name: 'China' },
+  { code: 'IN', dial: '+91', flag: '🇮🇳', name: 'Índia' },
+  { code: 'AU', dial: '+61', flag: '🇦🇺', name: 'Austrália' },
+  { code: 'NZ', dial: '+64', flag: '🇳🇿', name: 'Nova Zelândia' },
+  { code: 'ZA', dial: '+27', flag: '🇿🇦', name: 'África do Sul' },
+  { code: 'AE', dial: '+971', flag: '🇦🇪', name: 'Emirados Árabes' },
+  { code: 'NL', dial: '+31', flag: '🇳🇱', name: 'Países Baixos' },
+  { code: 'BE', dial: '+32', flag: '🇧🇪', name: 'Bélgica' },
+  { code: 'IE', dial: '+353', flag: '🇮🇪', name: 'Irlanda' },
+  { code: 'SE', dial: '+46', flag: '🇸🇪', name: 'Suécia' },
+  { code: 'NO', dial: '+47', flag: '🇳🇴', name: 'Noruega' },
+  { code: 'DK', dial: '+45', flag: '🇩🇰', name: 'Dinamarca' },
+  { code: 'RU', dial: '+7', flag: '🇷🇺', name: 'Rússia' },
+] as const;
+const formatPhone = (value: string, countryCode: string) => {
+  const digits = onlyDigits(value).slice(0, countryCode === 'BR' ? 11 : 15);
+  if (countryCode !== 'BR') return digits;
+  if (digits.length <= 2) return digits;
+  const area = digits.slice(0, 2);
+  const subscriber = digits.slice(2);
+  if (subscriber.length <= 4) return `(${area}) ${subscriber}`;
+  return subscriber.length > 8
+    ? `(${area}) ${subscriber.slice(0, 5)}-${subscriber.slice(5)}`
+    : `(${area}) ${subscriber.slice(0, 4)}-${subscriber.slice(4)}`;
 };
 const formatCep = (value: string) => {
   const digits = onlyDigits(value).slice(0, 8);
@@ -26,7 +65,7 @@ const formatCep = (value: string) => {
 export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Residencial' }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [ddd, setDdd] = useState('');
+  const [phoneCountry, setPhoneCountry] = useState<string>('BR');
   const [phone, setPhone] = useState('');
   const [cep, setCep] = useState('');
   const [category, setCategory] = useState<ProjectCategory>(initialCategory);
@@ -34,7 +73,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [invalid, setInvalid] = useState<{ name?: boolean; email?: boolean; ddd?: boolean; phone?: boolean; cep?: boolean; message?: boolean }>({});
+  const [invalid, setInvalid] = useState<{ name?: boolean; email?: boolean; phone?: boolean; cep?: boolean; message?: boolean }>({});
   const successRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -44,14 +83,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
-    const dddDigits = onlyDigits(ddd);
     const phoneDigits = onlyDigits(phone);
+    const phoneAreaCode = phoneDigits.slice(0, 2);
+    const phoneIsValid = phoneCountry === 'BR'
+      ? (phoneDigits.length === 10 || phoneDigits.length === 11) && VALID_DDDS.has(phoneAreaCode)
+      : phoneDigits.length >= 7 && phoneDigits.length <= 15;
     const cepDigits = onlyDigits(cep);
     const nextInvalid = {
       name: !name.trim(),
       email: !emailIsValid,
-      ddd: dddDigits.length !== 2 || !VALID_DDDS.has(dddDigits),
-      phone: phoneDigits.length !== 8 && phoneDigits.length !== 9,
+      phone: !phoneIsValid,
       cep: cepDigits.length !== 8,
       message: !message.trim(),
     };
@@ -64,11 +105,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
       } else if (nextInvalid.email) {
         setErrorMsg('Informe um e-mail válido, no formato nome@dominio.com.');
         document.getElementById('contact-email')?.focus();
-      } else if (nextInvalid.ddd) {
-        setErrorMsg('Informe um DDD brasileiro válido com 2 dígitos.');
-        document.getElementById('contact-ddd')?.focus();
       } else if (nextInvalid.phone) {
-        setErrorMsg('Informe um telefone com 8 ou 9 dígitos.');
+        setErrorMsg(phoneCountry === 'BR' ? 'Informe um telefone brasileiro válido, incluindo o DDD.' : 'Informe um telefone válido com código de país.');
         document.getElementById('contact-phone')?.focus();
       } else if (nextInvalid.cep) {
         setErrorMsg('Informe um CEP válido com 8 dígitos.');
@@ -91,7 +129,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
     }`;
 
   const buildWhatsappHref = () => {
-    const summary = `Olá equipe Stefanelli! Meu nome é ${name || 'Visitante'} (${email || 'sem e-mail'}). Telefone/WhatsApp: (${ddd}) ${phone}. CEP: ${cep}. Gostaria de conversar sobre um projeto ${category}${area ? ` de aproximadamente ${area} m²` : ''}. Detalhes: ${message || 'Agendamento de reunião inicial.'}`;
+    const selectedCountry = PHONE_COUNTRIES.find((country) => country.code === phoneCountry) ?? PHONE_COUNTRIES[0];
+    const summary = `Olá equipe Stefanelli! Meu nome é ${name || 'Visitante'} (${email || 'sem e-mail'}). Telefone/WhatsApp: ${selectedCountry.dial} ${phone}. CEP: ${cep}. Gostaria de conversar sobre um projeto ${category}${area ? ` de aproximadamente ${area} m²` : ''}. Detalhes: ${message || 'Agendamento de reunião inicial.'}`;
     return `${STUDIO_INFO.contacts.whatsappUrl}?text=${encodeURIComponent(summary)}`;
   };
 
@@ -156,7 +195,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                   <div className="mt-6 rounded-md bg-[#EFE9E1] p-5 text-xs leading-relaxed text-[#473239] border border-[#6B1D2F]/14">
                     <p>
                       <strong>Nome:</strong> {name} · <strong>E-mail:</strong> {email}
-                      {phone ? ` · WhatsApp: (${ddd}) ${phone}` : ''} · <strong>CEP:</strong> {cep}
+                      {phone ? ` · WhatsApp: ${PHONE_COUNTRIES.find((country) => country.code === phoneCountry)?.dial} ${phone}` : ''} · <strong>CEP:</strong> {cep}
                     </p>
                     <p className="mt-1">
                       <strong>Tipologia:</strong> {category}
@@ -181,7 +220,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                         setSubmitted(false);
                         setName('');
                         setEmail('');
-                        setDdd('');
+                        setPhoneCountry('BR');
                         setPhone('');
                         setCep('');
                         setArea('');
@@ -278,40 +317,43 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="contact-ddd" className="block text-xs font-semibold text-[#473239]">
-                        DDD
-                      </label>
-                      <input
-                        id="contact-ddd"
-                        type="text"
-                        value={ddd}
-                        onChange={(e) => setDdd(onlyDigits(e.target.value).slice(0, 2))}
-                        placeholder="Ex.: 15"
-                        autoComplete="tel-area-code"
-                        inputMode="numeric"
-                        maxLength={2}
-                        aria-invalid={invalid.ddd || undefined}
-                        className={fieldClass(invalid.ddd)}
-                        required
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#473239]">
-                        Telefone / WhatsApp
-                      </label>
+                  <div>
+                    <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#473239]">
+                      Telefone / WhatsApp
+                    </label>
+                    <div className={`mt-2 flex w-full overflow-hidden rounded-md border bg-[#FFFDFA] transition-[border-color,box-shadow] duration-200 hover:border-[#6B1D2F]/45 focus-within:shadow-[0_0_0_4px_rgba(107,29,47,0.08)] ${invalid.phone ? 'border-[#8A1826]' : 'border-[#6B1D2F]/22'}`}>
+                      <div className="relative flex shrink-0 items-center border-r border-[#6B1D2F]/15 pl-3 pr-2">
+                        <span className="pointer-events-none text-base" aria-hidden="true">
+                          {PHONE_COUNTRIES.find((country) => country.code === phoneCountry)?.flag}
+                        </span>
+                        <select
+                          aria-label="País e código telefônico"
+                          value={phoneCountry}
+                          onChange={(e) => {
+                            setPhoneCountry(e.target.value);
+                            setPhone('');
+                            setInvalid((current) => ({ ...current, phone: false }));
+                          }}
+                          className="max-w-[92px] cursor-pointer appearance-none bg-transparent py-3.5 pl-1 pr-5 text-sm font-medium text-[#1D1216] outline-none"
+                        >
+                          {PHONE_COUNTRIES.map((country) => (
+                            <option key={country.code} value={country.code}>
+                              {country.dial} · {country.name}
+                            </option>
+                          ))}
+                        </select>
+                        <span className="pointer-events-none absolute right-2 text-[10px] text-[#6C545C]" aria-hidden="true">▾</span>
+                      </div>
                       <input
                         id="contact-phone"
                         type="tel"
                         value={phone}
-                        onChange={(e) => setPhone(formatPhone(e.target.value))}
-                        placeholder="Digite seu telefone"
-                        autoComplete="tel-national"
-                        inputMode="numeric"
+                        onChange={(e) => setPhone(formatPhone(e.target.value, phoneCountry))}
+                        placeholder={phoneCountry === 'BR' ? '(15) 99999-9999' : 'Número de telefone'}
+                        autoComplete="tel"
+                        inputMode="tel"
                         aria-invalid={invalid.phone || undefined}
-                        className={fieldClass(invalid.phone)}
+                        className="min-w-0 flex-1 bg-transparent px-4 py-3.5 text-[15px] text-[#1D1216] placeholder:text-[#6C545C] outline-none"
                         required
                       />
                     </div>
