@@ -28,7 +28,7 @@ const STUDIO_PILLARS = [
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   return (
-    <div className="min-h-screen bg-[#F8F5F1] pt-32 sm:pt-40 pb-28">
+    <div className="min-h-screen bg-[#F8F5F1] pt-24 sm:pt-28 pb-28">
       <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
         {/* Editorial intro */}
         <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-16">
@@ -39,7 +39,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               lines={[
                 'Arquitetura feita para',
                 <>
-                  pessoas e suas <em className="font-normal italic text-[#6B1D2F]">histórias</em>
+                  pessoas e suas <span className="font-normal text-[#6B1D2F]">histórias</span>
                 </>,
               ]}
             />
@@ -71,7 +71,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               />
             </MaskReveal>
             <blockquote className="mt-6 border-l-0 border-t border-[#6B1D2F]/20 pt-5">
-              <p className="font-editorial text-2xl italic leading-snug text-[#1D1216]">
+              <p className="font-editorial text-2xl leading-snug text-[#1D1216]">
                 “Espaços com identidade, pensados para a vida real.”
               </p>
               <footer className="mt-3 text-xs text-[#7A5518]">Stefanelli Associados · Sorocaba, SP</footer>
@@ -127,7 +127,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         >
           <div className="relative">
             <h2 id="filosofia-titulo" className="max-w-[18ch] font-editorial display-lg font-medium">
-              O que orienta cada <em className="font-normal italic text-[#EBD099]">projeto</em>
+              O que orienta cada <span className="font-normal text-[#EBD099]">projeto</span>
             </h2>
 
             <dl className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">

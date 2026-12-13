@@ -17,8 +17,8 @@ export const STUDIO_INFO = {
     phoneSecondary: '+55 15 99763-6229',
     whatsappUrl: 'https://wa.me/5515981337903',
     email: 'francine@stefanelliassociados.com.br',
-    instagramHandle: '@stefanelli.arqdesign',
-    instagramUrl: 'https://www.instagram.com/stefanelli.arqdesign',
+    instagramHandle: '@stefanelli.interiores',
+    instagramUrl: 'https://www.instagram.com/stefanelli.interiores?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==',
   },
   metrics: [
     { value: '20+', label: 'Anos de experiência' },

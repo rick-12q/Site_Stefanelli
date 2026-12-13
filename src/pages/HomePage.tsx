@@ -113,7 +113,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
             stagger={0.11}
             lines={[
               <>
-                Traduza sua <em className="font-normal italic text-[#EBD099]">essência</em>
+                Traduza sua <span className="font-normal text-[#EBD099]">essência</span>
               </>,
               'em cada espaço.',
             ]}
@@ -424,7 +424,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
               <div className="max-w-3xl">
                 <h2 className="max-w-[17ch] font-editorial display-lg font-medium">
                   Vamos dar forma ao seu próximo endereço em{' '}
-                  <em className="font-normal italic text-[#EBD099]">Sorocaba?</em>
+                  <span className="font-normal text-[#EBD099]">Sorocaba?</span>
                 </h2>
                 <p className="mt-3 max-w-[48ch] text-sm leading-relaxed text-[#E6DCE0]">
                   Conte sua ideia e converse com nossa equipe sobre o próximo projeto.

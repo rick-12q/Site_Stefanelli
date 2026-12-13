@@ -44,7 +44,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           <div className="max-w-3xl">
             <h1 className="font-editorial display-xl font-medium text-[#1D1216]">
               Projetos com identidade e{' '}
-              <em className="font-normal italic text-[#6B1D2F]">propósito.</em>
+              <span className="font-normal text-[#6B1D2F]">propósito.</span>
             </h1>
             <p className="mt-6 max-w-[58ch] text-sm sm:text-base leading-relaxed text-[#473239]">
               Explore projetos residenciais, comerciais e corporativos. Selecione uma obra para ver os detalhes.

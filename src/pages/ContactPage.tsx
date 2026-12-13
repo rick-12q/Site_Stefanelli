@@ -71,7 +71,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialCategory = 'Res
             lines={[
               'Conte-nos sobre o espaço',
               <>
-                que deseja <em className="font-normal italic text-[#6B1D2F]">transformar.</em>
+                que deseja <span className="font-normal text-[#6B1D2F]">transformar.</span>
               </>,
             ]}
           />
