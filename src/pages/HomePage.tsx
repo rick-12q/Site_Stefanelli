@@ -138,7 +138,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProject 
                 <button
                   type="button"
                   onClick={() => onNavigate('projetos')}
-                  className="focus-ring-dark ui-press inline-flex items-center gap-2.5 rounded-lg bg-[#DFBE7D] px-6 py-3.5 text-sm font-semibold text-[#160C10] hover:bg-[#EBD099] whitespace-nowrap shrink-0 cursor-pointer"
+                  className="focus-ring-dark ui-press inline-flex items-center gap-2.5 rounded-lg border border-[#F8F5F1]/30 px-5 py-3.5 text-sm font-medium text-[#F8F5F1] hover:border-[#DFBE7D] hover:text-[#EBD099] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Explorar Projetos
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

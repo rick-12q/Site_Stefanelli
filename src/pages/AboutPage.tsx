@@ -39,22 +39,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               lines={[
                 'Arquitetura feita para',
                 <>
-                  paixão por transformar <em className="font-normal italic text-[#6B1D2F]">espaços</em>
+                  pessoas e suas <em className="font-normal italic text-[#6B1D2F]">histórias</em>
                 </>,
-                'em vivências.',
               ]}
             />
 
             <FadeUp delay={0.45} className="mt-10 max-w-[62ch] space-y-4 text-[15px] sm:text-base leading-relaxed text-[#473239]">
               <p>
-                O Escritório{' '}
-                <strong className="font-semibold text-[#1D1216]">
-                  Stefanelli — Arquitetura &amp; Interiores
-                </strong>{' '}
-                traduz a autenticidade expressa em arquitetura e design por{' '}
-                <strong className="font-semibold text-[#1D1216]">Francine Stefanelli</strong>,{' '}
-                <strong className="font-semibold text-[#1D1216]">Larissa Andrade</strong> e um time
-                multidisciplinar de profissionais dedicados.
+                O escritório <strong className="font-semibold text-[#1D1216]">Stefanelli</strong>,
+                liderado por <strong className="font-semibold text-[#1D1216]">Francine Stefanelli</strong> e{' '}
+                <strong className="font-semibold text-[#1D1216]">Larissa Andrade</strong>, reúne arquitetura,
+                interiores e gestão de obras.
               </p>
               <p>
                 Cada projeto traduz a personalidade do cliente em espaços funcionais, acolhedores e atemporais.
