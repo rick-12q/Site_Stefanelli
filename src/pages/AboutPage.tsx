@@ -31,7 +31,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
     <div className="min-h-screen bg-[#F8F5F1] pt-24 sm:pt-28 pb-28">
       <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-10">
         {/* Editorial intro */}
-        <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <LineReveal
               className="font-editorial display-lg font-medium text-[#1D1216]"
