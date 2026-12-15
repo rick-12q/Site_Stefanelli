@@ -14,10 +14,10 @@ import { ContactPage } from './pages/ContactPage';
 const VALID_ROUTES: PageRoute[] = ['home', 'projetos', 'quem-somos', 'contato'];
 
 const PAGE_TITLES: Record<PageRoute, string> = {
-  home: 'Stefanelli — Arquitetura & Design de Interiores',
-  projetos: 'Projetos — Stefanelli Arquitetura & Interiores',
-  'quem-somos': 'Quem Somos — Stefanelli Arquitetura & Interiores',
-  contato: 'Contato — Stefanelli Arquitetura & Interiores',
+  home: 'Stefanelli Interiores | Arquitetura e Design de Interiores em Sorocaba',
+  projetos: 'Projetos de Arquitetura e Interiores | Stefanelli Interiores',
+  'quem-somos': 'Quem Somos | Stefanelli Interiores',
+  contato: 'Contato | Stefanelli Interiores em Sorocaba',
 };
 
 function readRouteFromHash(): PageRoute {
