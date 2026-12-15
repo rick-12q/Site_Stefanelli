@@ -329,3 +329,26 @@ textarea.focus-ring:focus-visible {
     animation: none;
   }
 }
+
+
+/* Subtle signature animation in the footer. */
+@keyframes footer-credit-fade {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.footer-credit {
+  animation: footer-credit-fade 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-credit {
+    animation: none;
+  }
+}
