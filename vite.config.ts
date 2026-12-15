@@ -7,7 +7,7 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     // GitHub Pages project sites are served below /<repository-name>/.
-    base: '/Site_Stefanelli/',
+    base: '/',
     plugins: [
       react(),
       tailwindcss(),
