@@ -119,6 +119,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </button>
           </div>
         </div>
+
+        <div className="mt-8 flex justify-center border-t border-[#DFBE7D]/10 pt-5">
+          <p className="footer-credit text-[10px] font-medium tracking-[0.2em] text-[#C6B8BE]">
+            DESENVOLVIDO POR <span className="text-[#DFBE7D]">ID Agência de identidade</span>
+          </p>
+        </div>
       </div>
     </footer>
   );
