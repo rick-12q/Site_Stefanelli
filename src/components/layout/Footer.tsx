@@ -122,7 +122,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         <div className="mt-8 flex justify-center border-t border-[#DFBE7D]/10 pt-5">
           <p className="footer-credit text-[10px] font-medium tracking-[0.2em] text-[#C6B8BE]">
-            DESENVOLVIDO POR <span className="text-[#DFBE7D]">ID Agência de identidade</span>
+            DESENVOLVIDO POR{' '}
+            <a
+              href="https://www.instagram.com/somosid_?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visitar o Instagram da ID Agência de Identidade"
+              className="text-[#DFBE7D] transition-colors duration-300 hover:text-[#F8F5F1] hover:underline focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#DFBE7D]"
+            >
+              ID Agência de identidade
+            </a>
           </p>
         </div>
       </div>
